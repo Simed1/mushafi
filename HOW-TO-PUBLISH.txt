@@ -1,0 +1,50 @@
+MUSHAFI WEBSITE – HOW TO PUBLISH FOR FREE (GitHub Pages)
+==========================================================
+
+Your links will look like this:
+  https://YOUR-GITHUB-NAME.github.io/mushafi/                  (home)
+  https://YOUR-GITHUB-NAME.github.io/mushafi/privacy.html      (paste into Play Console)
+  https://YOUR-GITHUB-NAME.github.io/mushafi/delete-data.html  (data deletion)
+
+STEP 1 – Fill in 1 thing (2 minutes)
+  Your email (sidimohamedebnou@gmail.com) and developer name (Simed1) are already in.
+  Open index.html with Notepad, press Ctrl+H, replace  YOUR_PACKAGE_NAME  with your
+  package name (Play Console shows it under the app name), then save.
+
+STEP 2 – Create the repository
+  1. Go to github.com and sign in (or create a free account).
+  2. Click + (top-right) > New repository.
+  3. Name: mushafi     Visibility: PUBLIC (GitHub Pages is free for public repos)
+  4. Click Create repository.
+
+STEP 3 – Upload the files
+  1. Click "uploading an existing file".
+  2. Open the unzipped "mushafi-website" folder, select EVERYTHING inside it
+     (the .html files, the assets folder and .nojekyll) and drag it into the browser.
+     .nojekyll may be hidden – it is optional.
+  3. Click Commit changes.
+  index.html must be at the TOP level of the repository, not inside a folder.
+
+STEP 4 – Turn on the website
+  1. Repository > Settings > Pages.
+  2. Source: Deploy from a branch. Branch: main. Folder: / (root). Save.
+  3. Wait 1–3 minutes and refresh. GitHub shows "Your site is live at ...".
+  4. Open the link + privacy.html on your phone to confirm.
+
+STEP 5 – Google Play Console
+  - App content > Privacy policy: paste the privacy.html link.
+  - Data safety: answer to match the policy. The policy says data that leaves the
+    device includes: Quran Lab usage statistics/diagnostics (session counts,
+    durations, failures), recitation audio only if the user shares it, IP address
+    and requested file for downloads. Mushafi has no accounts.
+  - Store settings > Website (optional): the home link.
+  - Use sidimohamedebnou@gmail.com as the contact email so it matches the policy.
+
+STEP 6 – Adding screenshots later
+  Upload pictures into assets (Add file > Upload files), then edit index.html:
+  in the Screenshots section, copy the example <figure> line from the comment
+  and change the file name.
+
+IMPORTANT
+  If the app also contains analytics, crash reporting (for example Firebase)
+  or ads, the policy must be updated before you submit.
