@@ -16,7 +16,7 @@ const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'
 const image=(s,alt,hero=false)=>'<picture><source type="image/webp" srcset="assets/screenshots/'+s+'.webp"><img '+(hero?'fetchpriority="high"':'loading="lazy"')+' '+(hero||/^tasmee-[1-4]/.test(s)?'width="1080" height="1920"':'width="900" height="1825"')+' src="assets/screenshots/'+s+'.png" alt="'+alt+'"></picture>';
 const logo='<img src="assets/logo.png" width="54" height="54" alt="">';
 const link=m=>playURL+'&referrer='+encodeURIComponent('utm_source=website&utm_medium='+m);
-const store=m=>appIsLive?'<a class="badge" href="'+link(m)+'"><img width="192" height="74" src="assets/play-'+(ar?'ar':'en')+'.png" alt="'+t.play+'"></a>':'<span class="soon">'+t.soon+'</span>';
+const store=m=>appIsLive?'<a class="badge" href="'+link(m)+'"><img width="192" height="74" src="assets/play-'+(ar?'ar':'en')+'.png" alt="'+t.play+'"></a>':'<button type="button" class="soon" disabled>'+t.soon+'</button>';
 const palette=themes.map((k,i)=>'<button class="swatch '+k+'" title="'+t.colors[i]+'" aria-label="'+t.colors[i]+'" data-color="'+k+'"></button>').join('');
 const heading=(tag,h)=>'<div class="tag">'+icon('star')+tag+'</div><h2>'+h+'</h2>';
 const steps=arr=>'<ol>'+arr.slice(1).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
@@ -147,4 +147,8 @@ document.addEventListener('click',e=>{
  lightbox.showModal();
 });
 lightbox.onclick=()=>lightbox.close();
+}
+if (window.appIsLive) {
+  const schema = document.querySelector('script[type="application/ld+json"]');
+  schema.textContent = JSON.stringify({...JSON.parse(schema.textContent), downloadUrl:window.playURL});
 }

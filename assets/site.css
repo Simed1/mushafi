@@ -206,3 +206,4 @@ body:has(dialog[open]){overflow:hidden}
 @media(max-width:760px){.stage .phone{width:min(76vw,290px);border-radius:15px}}
 .stage .phone{container-type:inline-size}
 .dailyLine{position:absolute;inset:4.35% 4% auto;height:5.95%;background:#e2e8dd;color:#122d24;font:700 8.1cqw/1 Amiri,serif;display:grid;place-items:center;white-space:nowrap;pointer-events:none}
+.soon:disabled{cursor:default;color:var(--sheet);opacity:1}
