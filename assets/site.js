@@ -40,7 +40,7 @@ document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
 <h1>${extra?t.name:t.name.replace(ar?' : ':' Quran','<br><em>'+(ar?'':'Quran'))+'</em>'}</h1>
 <h2>${t.headline}</h2><p>${t.lead}</p>
 <div class="actions">${store('hero')}<button id="watch">${icon('play')}${t.watch}</button></div><a class="shortcut" href="${base}#pages">${icon("book")}${t.jump}</a>
-</div><div class="stage"><div class="seal"></div><div class="phone">${image(ar?'daily-home-ar':'daily-home-en',t.home,true)}<video playsinline muted loop poster="assets/screenshots/daily-home-${ar?'ar':'en'}.webp" preload="none" aria-label="${t.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video></div></div>
+</div><div class="stage"><div class="seal"></div><div class="phone">${image(ar?'daily-home-ar':'daily-home-en',t.home,true)}${ar?'<span class="dailyLine">اجعل للقرآن وقتًا كلّ يوم</span>':''}<video playsinline muted loop poster="assets/screenshots/daily-home-${ar?'ar':'en'}.webp" preload="none" aria-label="${t.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video></div></div>
 </section></div>
 <section id="tasmee"><div class="wrap split">
 <div class="pitch">${heading(t.nav[0],t.tas)}
