@@ -13,7 +13,7 @@ function render(t,extra=false){
 const paths={"book":"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20","mic":"M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8","audio":"M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4","phones":"M3 15V11a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2ZM21 13h-4v8h2a2 2 0 0 0 2-2Z","globe":"M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18","play":"M7 4v16l13-8Z","pause":"M8 5v14M16 5v14","menu":"M3 6h18M3 12h18M3 18h18","moon":"M21 14a9 9 0 1 1-11-11A9 9 0 0 0 21 14Z","down":"M12 3v13M6 10l6 6 6-6M4 18v3h16v-3","search":"M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6","share":"M5 13v8h14v-8M12 16V3M6 9l6-6 6 6","sun":"M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M6 18l-1 1M19 5l-1 1","star":"M12 1l3 4h4v4l4 3-4 3v4h-4l-3 4-3-4H5v-4l-4-3 4-3V5h4Z"};
 const $=s=>document.querySelector(s),root=document.documentElement,l=root.lang,ar=l==='ar',base=extra?'./?lang='+l:ar?'./':'en/',ids=['tasmee','pages','library','daily','guide','faq'],themes=['forest','parchment','rose'];
 const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
-const image=(s,alt,hero=false)=>'<picture><source type="image/webp" srcset="assets/screenshots/'+s+'.webp"><img '+(hero?'fetchpriority="high"':'loading="lazy"')+' '+(/^tasmee-[1-4]/.test(s)?'width="1080" height="1920"':'width="900" height="1825"')+' src="assets/screenshots/'+s+'.png" alt="'+alt+'"></picture>';
+const image=(s,alt,hero=false)=>'<picture><source type="image/webp" srcset="assets/screenshots/'+s+'.webp"><img '+(hero?'fetchpriority="high"':'loading="lazy"')+' '+(hero||/^tasmee-[1-4]/.test(s)?'width="1080" height="1920"':'width="900" height="1825"')+' src="assets/screenshots/'+s+'.png" alt="'+alt+'"></picture>';
 const logo='<img src="assets/logo.png" width="54" height="54" alt="">';
 const link=m=>playURL+'&referrer='+encodeURIComponent('utm_source=website&utm_medium='+m);
 const store=m=>appIsLive?'<a class="badge" href="'+link(m)+'"><img width="192" height="74" src="assets/play-'+(ar?'ar':'en')+'.png" alt="'+t.play+'"></a>':'<span class="soon">'+t.soon+'</span>';
@@ -40,7 +40,7 @@ document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
 <h1>${extra?t.name:t.name.replace(ar?' : ':' Quran','<br><em>'+(ar?'':'Quran'))+'</em>'}</h1>
 <h2>${t.headline}</h2><p>${t.lead}</p>
 <div class="actions">${store('hero')}<button id="watch">${icon('play')}${t.watch}</button></div><a class="shortcut" href="${base}#pages">${icon("book")}${t.jump}</a>
-</div><div class="stage"><div class="seal"></div><div class="phone">${image(ar?'home-ar':'home-en',t.home,true)}<video playsinline muted loop poster="assets/screenshots/home-${ar?'ar':'en'}.webp" preload="none" aria-label="${t.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video></div></div>
+</div><div class="stage"><div class="seal"></div><div class="phone">${image(ar?'daily-home-ar':'daily-home-en',t.home,true)}<video playsinline muted loop poster="assets/screenshots/daily-home-${ar?'ar':'en'}.webp" preload="none" aria-label="${t.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video></div></div>
 </section></div>
 <section id="tasmee"><div class="wrap split">
 <div class="pitch">${heading(t.nav[0],t.tas)}

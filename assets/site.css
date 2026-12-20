@@ -199,3 +199,8 @@ body:has(dialog[open]){overflow:hidden}
 #tasmee .poster .shot{width:min(88%,310px)}
 .sticky:not([hidden]):has(.soon){display:none}
 }
+
+/* The Play artwork already includes the frame. Keep the taller video uncropped. */
+.stage .phone{width:clamp(260px,25vw,334px);border:1px solid var(--line);border-radius:20px;box-shadow:0 18px 42px #06190d40}
+.stage video{height:100%;object-fit:contain;background:#0c221b}
+@media(max-width:760px){.stage .phone{width:min(76vw,290px);border-radius:15px}}
