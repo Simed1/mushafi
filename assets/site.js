@@ -11,18 +11,24 @@ if (/^[a-z]{2}$/.test(locale) && !['en','ar'].includes(locale)) {
 
 function render(t,extra=false){
 const paths={"book":"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20","mic":"M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8","audio":"M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4","phones":"M3 15V11a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2ZM21 13h-4v8h2a2 2 0 0 0 2-2Z","globe":"M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18","play":"M7 4v16l13-8Z","pause":"M8 5v14M16 5v14","menu":"M3 6h18M3 12h18M3 18h18","moon":"M21 14a9 9 0 1 1-11-11A9 9 0 0 0 21 14Z","down":"M12 3v13M6 10l6 6 6-6M4 18v3h16v-3","search":"M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6","share":"M5 13v8h14v-8M12 16V3M6 9l6-6 6 6","sun":"M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M6 18l-1 1M19 5l-1 1","star":"M12 1l3 4h4v4l4 3-4 3v4h-4l-3 4-3-4H5v-4l-4-3 4-3V5h4Z"};
-const $=s=>document.querySelector(s),root=document.documentElement,l=root.lang,ar=l==='ar',base=extra?'./?lang='+l:ar?'./':'en/',ids=['tasmee','library','daily','guide','faq'],themes=['forest','parchment','rose'];
+const $=s=>document.querySelector(s),root=document.documentElement,l=root.lang,ar=l==='ar',base=extra?'./?lang='+l:ar?'./':'en/',ids=['tasmee','pages','library','daily','guide','faq'],themes=['forest','parchment','rose'];
 const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
-const image=(s,alt,hero=false)=>'<picture><source type="image/webp" srcset="assets/screenshots/'+s+'.webp"><img '+(hero?'fetchpriority="high"':'loading="lazy"')+' width="900" height="1825" src="assets/screenshots/'+s+'.png" alt="'+alt+'"></picture>';
+const image=(s,alt,hero=false)=>'<picture><source type="image/webp" srcset="assets/screenshots/'+s+'.webp"><img '+(hero?'fetchpriority="high"':'loading="lazy"')+' '+(/^tasmee-[1-4]/.test(s)?'width="1080" height="1920"':'width="900" height="1825"')+' src="assets/screenshots/'+s+'.png" alt="'+alt+'"></picture>';
 const logo='<img src="assets/logo.png" width="54" height="54" alt="">';
 const link=m=>playURL+'&referrer='+encodeURIComponent('utm_source=website&utm_medium='+m);
 const store=m=>appIsLive?'<a class="badge" href="'+link(m)+'"><img width="192" height="74" src="assets/play-'+(ar?'ar':'en')+'.png" alt="'+t.play+'"></a>':'<span class="soon">'+t.soon+'</span>';
 const palette=themes.map((k,i)=>'<button class="swatch '+k+'" title="'+t.colors[i]+'" aria-label="'+t.colors[i]+'" data-color="'+k+'"></button>').join('');
 const heading=(tag,h)=>'<div class="tag">'+icon('star')+tag+'</div><h2>'+h+'</h2>';
 const steps=arr=>'<ol>'+arr.slice(1).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
-const tools=i=>'<section id="'+(i?'daily':'study')+'" class="wrap split '+(i?'reverse':'')+'"><div>'+heading(t.nav[i?2:0],i?t.daily:t.study)+t.tools.slice(i,i+3).map(([h,d])=>'<article><h3>'+h+'</h3><p>'+d+'</p></article>').join('')+'</div><div class="display">'+image(i?'tasbih-ar':'tests-ar',t.pics[i?5:4])+'</div></section>';
+const photo=(id,desc)=>'<button class="shot" aria-label="'+t.zoom+' · '+desc+'">'+image(id,desc)+'</button>';
+const colors=['ivory','white','sepia','mint','navy','graphite','charcoal','black'];
+const inks=['#faf6ee','#ffffff','#f3e6c8','#e9f1e4','#0e1726','#262626','#161616','#000'];
+const tools=start=>{
+ const names=['index','search','similar','topics','tafsir','tests','khatma','prayer','adhan','adhkar','tasbih','statistics'];
+ return '<section id="'+(start?'daily':'study')+'" class="wrap gallery">'+heading(start?t.nav[3]:t.screen,start?t.daily:t.study)+'<div class="cards">'+t.cards.slice(start,start+6).map(([h,d],j)=>'<article><h3>'+h+'</h3><p>'+d+'</p>'+photo(names[start+j]+'-ar',h)+'</article>').join('')+'</div></section>';
+};
 const msg='https://wa.me/?text='+encodeURIComponent(t.msg+'\n'+siteURL+(extra?'?lang='+l:ar?'':'en/'));
-const faq=(a,how)=>a.map(([q,d,...rest],i)=>'<details><summary>'+(how?icon(['mic','down','book','search','moon'][i]):'')+q+'</summary>'+(how?steps([q,d,...rest]):'<p>'+(d||t.offline+' '+t.verify)+'</p>')+'</details>').join('');
+const faq=(a,how)=>a.map(([q,d,...rest],i)=>'<details><summary>'+(how?icon(['mic','down','book','search','moon'][i]):'')+q+'</summary>'+(how?'<div class="how">'+steps([q,d,...rest])+photo(['tasmee-ar','surah-download-ar','khatma-ar','search-ar','adhan-ar'][i],q)+'</div>':'<p>'+(d||t.offline+' '+t.verify)+'</p>')+'</details>').join('');
 const brand='<a class="brand" href="'+base+'#top">'+logo+'<span>'+t.name+'</span></a>';
 document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
  `
@@ -33,20 +39,28 @@ document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
 <div class="tag">${icon('star')}${t.official}</div>
 <h1>${extra?t.name:t.name.replace(ar?' : ':' Quran','<br><em>'+(ar?'':'Quran'))+'</em>'}</h1>
 <h2>${t.headline}</h2><p>${t.lead}</p>
-<div class="actions">${store('hero')}<button id="watch">${icon('play')}${t.watch}</button></div>
-</div><div class="stage"><div class="seal"></div><div class="phone">${image('reader-ar',t.reader,true)}<video playsinline muted loop poster="assets/screenshots/reader-ar.webp" preload="none" aria-label="${t.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video></div></div>
+<div class="actions">${store('hero')}<button id="watch">${icon('play')}${t.watch}</button></div><a class="shortcut" href="${base}#pages">${icon("book")}${t.jump}</a>
+</div><div class="stage"><div class="seal"></div><div class="phone">${image(ar?'home-ar':'home-en',t.home,true)}<video playsinline muted loop poster="assets/screenshots/home-${ar?'ar':'en'}.webp" preload="none" aria-label="${t.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video></div></div>
 </section></div>
+<section id="tasmee"><div class="wrap split">
+<div class="pitch">${heading(t.nav[0],t.tas)}
+<div class="scenes">${t.scenes.map(([name,description],i)=>'<button aria-pressed="'+(!i)+'"><b>0'+(i+1)+'</b><span>'+name+'<small>'+description+'</small></span></button>').join('')}</div>
+<aside>${t.offline} ${t.verify}</aside>${store('tasmee')}</div>
+<div class="poster" aria-live="polite">${photo('tasmee-1-'+(ar?'ar':'en'),t.scenes[0][0])}</div></div></section>
 <div class="wrap stats"></div>
-<section class="wrap split" id="tasmee"><div>${heading(t.nav[0],t.tas)}<p>${t.intro}</p>${steps(t.how[0])}<aside>${t.offline} ${t.verify}</aside>${store('tasmee')}</div>
-<div class="display">${image("reader-ar",t.reader)}<span class="wave">${icon('mic')}${Array.from({length:27},(_,i)=>'<i style="height:'+ (5+Math.abs(Math.sin(i*.52)*Math.cos(i*.15))*38)+'px"></i>').join('')}</span></div></section>
-<div class="band"><section class="wrap" id="library">${heading(t.nav[1],t.library)}<div class="tabs">${t.tabs.map((x,i)=>'<button data-tab="'+i+'">'+x+'</button>').join('')}</div>
-<div class="shelf"><div><div id="filters"></div><div id="results" tabindex="0"></div></div><div id="preview"></div></div></section></div>
-${tools(0)}${tools(3)}
+<section id="pages" class="wrap split reverse">
+<div>${heading(t.paper,t.paperHeading)}<p>${t.paperDesc}</p>
+<div class="pageColors">${colors.map((c,j)=>'<button data-paper="'+c+'" aria-pressed="'+(j===0)+'"><i style="background:'+inks[j]+'"></i>'+t.paperNames[j]+'</button>').join('')}</div>
+<a class="themeLink" href="${base}#themes">${icon('sun')}${t.themes}</a></div>
+<div class="display" id="paper">${photo('page-ivory',t.paperNames[0])}</div></section>
+<div class="band"><section class="wrap" id="library">${heading(t.nav[2],t.library)}<div class="tabs">${t.tabs.map((x,i)=>'<button data-tab="'+i+'">'+x+'</button>').join('')}</div>
+<div class="shelf"><div><div id="filters"></div><div id="results" tabindex="0"></div></div><div id="preview"></div></div><div id="related"></div></section></div>
+${tools(0)}${tools(6)}
 <div class="band"><section class="wrap center" id="themes">${heading(t.lang,t.themes)}
-<div class="samples">${themes.map((k,i)=>'<button data-color="'+k+'">'+image(k+'-ar',t.pics[0])+'<strong>'+t.colors[i]+'</strong></button>').join('')}</div><div id="languages"></div></section></div>
-<section class="wrap split" id="guide"><div>${heading(t.nav[3],t.guide)}${faq(t.how,true)}</div><div class="display">${image('surah-download-ar',t.how[1][0])}</div></section>
+<div class="samples">${themes.map((k,i)=>'<button data-color="'+k+'">'+image(k==='forest'?'home-ar':'home-'+k,t.home)+'<strong>'+t.colors[i]+'</strong></button>').join('')}</div><a class="themeLink" href="${base}#pages">${icon("book")}${t.jump}</a><div id="languages"></div></section></div>
+<section class="wrap" id="guide"><div>${heading(t.nav[4],t.guide)}${faq(t.how,true)}</div></section>
 <section class="wrap group"><div><h2>${t.teacher}</h2><p>${t.group}</p></div><a class="cta" href="${msg}">${icon('share')}${t.share}</a></section>
-<section class="wrap split questions" id="faq"><div><h2>${t.why}</h2>${steps(['',...t.reasons])}</div><div><h2>${t.nav[4]}</h2>${faq(t.faq,false)}</div></section>
+<section class="wrap split questions" id="faq"><div><h2>${t.why}</h2>${steps(['',...t.reasons])}</div><div><h2>${t.nav[5]}</h2>${faq(t.faq,false)}</div></section>
 <section id="download" class="band center">${logo}<h2>${t.end}</h2>${store('footer')}${appIsLive?'<figure><img src="assets/play.svg" width="160" height="160" alt="'+t.scan+'"><figcaption>'+t.scan+'</figcaption></figure>':''}</section>
 </main>
 <footer class="wrap" id="support">${brand}<small>${t.official}</small><a href="privacy.html#${l}">${t.privacy}</a><a href="delete-data.html#${l}">${t.delete}</a><a href="terms.html">${t.terms}</a><a href="mailto:sidimohamedebnou@gmail.com">${t.contact}</a></footer>
@@ -69,9 +83,11 @@ const v=$('video'),watch=$('#watch');
 watch.onclick=async()=>{
  if(v.paused){await v.play();v.style.opacity=1;watch.innerHTML=icon('pause')+t.pause;
  if(innerWidth<=760)document.querySelector(".actions").scrollIntoView({block:'start'})}
- else {v.pause();watch.innerHTML=icon('play')+t.watch}
+ else {v.pause();v.style.opacity=0;v.currentTime=0;watch.innerHTML=icon('play')+t.watch}
 };
 v.onclick=()=>watch.click();
+v.addEventListener('ended',()=>{v.style.opacity=0;watch.innerHTML=icon('play')+t.watch});
+
 function sticky(){$('.sticky').hidden=$('.hero').getBoundingClientRect().bottom>0||$('#download').getBoundingClientRect().top<innerHeight}
 addEventListener('scroll',sticky,{passive:true});sticky();
 fetch('data/catalog.json').then(r=>r.json()).then(({recordings,books,languages,translations})=>{
@@ -81,7 +97,9 @@ $('#languages').innerHTML=languages.map(x=>'<bdi>'+x.replace('_',' ')+'</bdi>').
 const buttons=[...document.querySelectorAll('[data-tab]')],f=$('#filters'),out=$('#results');
 function tab(i){
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('#preview').innerHTML=image([ar?'audio-library-ar':'audio-library-en','library-ar','translations-ar','editions-ar'][i],t.pics[i]);
+ $('#preview').innerHTML=photo([ar?'audio-library-ar':'audio-library-en','library-ar','translations-ar','editions-ar'][i],i===1?t.tabs[1]:t.pics[i])
+;
+ $('#related').innerHTML=(i===0||i===1?'<div class="related"><strong>'+(i?t.type:t.listen)+'</strong><p>'+(i?t.typeDesc:t.player)+'</p>'+photo(i?'settings-ar':'recitations-ar',i?t.type:t.listen)+'</div>':'');
  f.innerHTML='';out.className='list list'+i;
  if(i>1){
  f.innerHTML=i===2?'<p>'+t.trans+'</p><bdi>English</bdi>':'';
@@ -105,12 +123,28 @@ buttons.forEach((b,i)=>b.onclick=()=>tab(i));tab(0)
 
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('show')){$('#menu').click();$('#menu').focus()}});
-document.querySelectorAll('#guide details').forEach((item,i)=>{
- item.ontoggle=()=>{
- if(!item.open)return;
- document.querySelectorAll('#guide details').forEach(other=>{if(other!==item)other.open=false});
- const pics=['reader-ar','surah-download-ar',null,'similar-ar',null];
- $('#guide .display').innerHTML=pics[i]?image(pics[i],i===0?t.reader:i===3?t.tools[1][0]:t.how[i][0]):'<div class="diagram">'+(i===2?['book','book','star']:['globe','moon','audio']).map((key,j)=>'<div>'+icon(key)+'<span>'+t.how[i][j+1]+'</span></div>').join('')+'</div>';
- };
+
+document.querySelectorAll('#guide details').forEach(item=>{
+ item.ontoggle=()=>{if(item.open)document.querySelectorAll('#guide details').forEach(other=>{if(other!==item)other.open=false})};
 });
+document.querySelectorAll('[data-paper]').forEach((btn,j)=>btn.onclick=()=>{
+ document.querySelectorAll('[data-paper]').forEach(el=>el.setAttribute('aria-pressed',el===btn));
+ $('#paper').innerHTML=photo('page-'+btn.dataset.paper,t.paperNames[j]);
+});
+const scenes=[...document.querySelectorAll('.scenes button')];
+scenes.forEach((btn,i)=>btn.onclick=()=>{
+ scenes.forEach(other=>other.setAttribute('aria-pressed',btn===other));
+ $('.poster').innerHTML=photo('tasmee-'+(i+1)+'-'+(ar?'ar':'en'),t.scenes[i][0]);
+});
+const lightbox=document.createElement('dialog');
+lightbox.setAttribute('aria-label',t.zoom);
+lightbox.innerHTML='<button aria-label="'+t.close+'">×</button><div></div>';
+document.body.append(lightbox);
+document.addEventListener('click',e=>{
+ const btn=e.target.closest('.shot');
+ if(!btn)return;
+ lightbox.querySelector('div').replaceChildren(btn.querySelector('picture').cloneNode(true));
+ lightbox.showModal();
+});
+lightbox.onclick=()=>lightbox.close();
 }

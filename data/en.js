@@ -3,6 +3,7 @@ const t={
   "dir": "ltr",
   "nav": [
     "Tasmee",
+    "Page colors",
     "Library",
     "Daily practice",
     "Guides",
@@ -67,32 +68,6 @@ const t={
   ],
   "study": "Remember the words in context",
   "daily": "Make room for a daily reading habit",
-  "tools": [
-    [
-      "Test your memorization",
-      "Choose surahs, sections or pages to practice and revisit your results in the test history."
-    ],
-    [
-      "Search and compare",
-      "Type or speak your search. Open a verse and select Repeated phrases to compare similar passages."
-    ],
-    [
-      "Quran topics",
-      "Browse by subject to find verses that share a theme."
-    ],
-    [
-      "Plan a khatma",
-      "Set a reading schedule and see how much of today’s portion remains."
-    ],
-    [
-      "Prayer times",
-      "Check the next prayer, set Adhan reminders and find the Qibla."
-    ],
-    [
-      "Adhkar and tasbih",
-      "Read morning and evening remembrances, count a phrase and review your totals."
-    ]
-  ],
   "themes": "Choose colors and a language that feel familiar",
   "colors": [
     "Forest",
@@ -158,15 +133,108 @@ const t={
   "skip": "Skip to content",
   "menu": "Menu",
   "reader": "Mushaf page",
-  "demo": "Reader, recitation library and theme changes",
+  "demo": "From Home to the reader, Tasmee, commentary, audio and memorization tests",
   "pics": [
     "Recitation library",
-    "Tafsir books",
+    "Tafsir",
     "Translation listing",
     "Edition picker",
     "Memorization tests",
     "Tasbih counter"
   ],
   "lang": "Interface language",
-  "download": "Download"
+  "download": "Download",
+  "home": "Mushafi main menu",
+  "paper": "Page colors",
+  "paperHeading": "Find a comfortable page color",
+  "paperDesc": "Compare paper and ink colors on the same Quran page. The words stay in place as you switch.",
+  "paperNames": [
+    "Ivory",
+    "White",
+    "Sepia",
+    "Mint",
+    "Navy",
+    "Graphite",
+    "Charcoal",
+    "Black"
+  ],
+  "zoom": "Enlarge screenshot",
+  "close": "Close",
+  "ready": "Tasmee ready screen before microphone activation",
+  "moreViews": "Explore the app",
+  "cards": [
+    [
+      "Mushaf index",
+      "Jump to a surah or a quarter of a hizb from the index."
+    ],
+    [
+      "Search the Quran",
+      "Type or speak your query, then open a matching verse on the page."
+    ],
+    [
+      "Similar verses",
+      "Open Repeated phrases from a verse to compare matching passages."
+    ],
+    [
+      "Quran topics",
+      "Look up a subject or browse the alphabetical index."
+    ],
+    [
+      "Tafsir",
+      "Open a verse on the page and choose a commentary to read alongside it."
+    ],
+    [
+      "Test your memorization",
+      "Choose sections, surahs or pages to review and revisit your test history."
+    ],
+    [
+      "Khatma planner",
+      "Choose a duration to see your daily portion and track your progress."
+    ],
+    [
+      "Prayer times",
+      "Check the day’s schedule and see how long remains until the next prayer. The Home screen also includes a Qibla shortcut."
+    ],
+    [
+      "Adhan alerts",
+      "Turn on the Adhan alert and open the notification settings to choose a sound."
+    ],
+    [
+      "Adhkar",
+      "Find the morning and evening collections or choose one for another part of your day."
+    ],
+    [
+      "Tasbih",
+      "Select a phrase and tap the circle with each repetition."
+    ],
+    [
+      "Tasbih statistics",
+      "Review your totals, completed rounds and activity for the week."
+    ]
+  ],
+  "listen": "Listen one verse at a time",
+  "player": "Choose a surah and follow its verses in the recitation player.",
+  "type": "Set your text sizes",
+  "typeDesc": "Adjust the size of verses and commentary independently in Tafsir.",
+  "subtitle": "From the main menu",
+  "jump": "Try Quran page colors",
+  "screen": "App screens",
+  "scenes": [
+    [
+      "Live feedback",
+      "Follow the highlights and revisit a word or verse when you see a prompt."
+    ],
+    [
+      "Find your verse",
+      "Start reciting a passage you know. Tasmee listens to locate your place."
+    ],
+    [
+      "Recite from memory",
+      "Tap the eye to hide the text and keep reciting from memory."
+    ],
+    [
+      "Reader controls",
+      "Open the reader tools to switch on night mode or bookmark a page for later."
+    ]
+  ]
 };
