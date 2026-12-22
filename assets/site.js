@@ -11,7 +11,7 @@ if (/^[a-z]{2}$/.test(locale) && !['en','ar'].includes(locale)) {
 
 function render(t,extra=false){
 const paths={"book":"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20","mic":"M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8","audio":"M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4","phones":"M3 15V11a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2ZM21 13h-4v8h2a2 2 0 0 0 2-2Z","globe":"M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18","play":"M7 4v16l13-8Z","pause":"M8 5v14M16 5v14","menu":"M3 6h18M3 12h18M3 18h18","moon":"M21 14a9 9 0 1 1-11-11A9 9 0 0 0 21 14Z","down":"M12 3v13M6 10l6 6 6-6M4 18v3h16v-3","search":"M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6","share":"M5 13v8h14v-8M12 16V3M6 9l6-6 6 6","sun":"M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M6 18l-1 1M19 5l-1 1","star":"M12 1l3 4h4v4l4 3-4 3v4h-4l-3 4-3-4H5v-4l-4-3 4-3V5h4Z"};
-const $=s=>document.querySelector(s),root=document.documentElement,l=root.lang,ar=l==='ar',base=extra?'./?lang='+l:ar?'./':'en/',ids=['tasmee','pages','library','daily','guide','faq'],themes=['forest','parchment','rose'];
+const $=s=>document.querySelector(s),root=document.documentElement,l=root.lang,ar=l==='ar',base=location.protocol==='file:'?(ar?'index.html':'en/index.html'):extra?'./?lang='+l:ar?'./':'en/',ids=['tasmee','pages','library','daily','guide','faq'],themes=['forest','parchment','rose'];
 const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
 const image=(s,alt,hero=false)=>'<picture><source type="image/webp" srcset="assets/screenshots/'+s+'.webp"><img '+(hero?'fetchpriority="high"':'loading="lazy"')+' '+(hero||/^tasmee-[1-4]/.test(s)?'width="1080" height="1920"':'width="900" height="1825"')+' src="assets/screenshots/'+s+'.png" alt="'+alt+'"></picture>';
 const logo='<img src="assets/logo.png" width="54" height="54" alt="">';
@@ -29,25 +29,47 @@ const tools=start=>{
 };
 const msg='https://wa.me/?text='+encodeURIComponent(t.msg+'\n'+siteURL+(extra?'?lang='+l:ar?'':'en/'));
 const faq=(a,how)=>a.map(([q,d,...rest],i)=>'<details><summary>'+(how?icon(['mic','down','book','search','moon'][i]):'')+q+'</summary>'+(how?'<div class="how">'+steps([q,d,...rest])+photo(['tasmee-ar','surah-download-ar','khatma-ar','search-ar','adhan-ar'][i],q)+'</div>':'<p>'+(d||t.offline+' '+t.verify)+'</p>')+'</details>').join('');
-const brand='<a class="brand" href="'+base+'#top">'+logo+'<span>'+t.name+'</span></a>';
+const words=ar?{
+ title:'اقرأ وِردك<br><em>وسمّع من حفظك</em>',
+ lead:'يتابع مصحفي تلاوتك كلمةً كلمة، ويُنبّهك إلى مواضع المراجعة. نزّل نموذج التسميع مرة واحدة، ثم سمّع دون إنترنت.',
+ free:'مجاني بلا إعلانات', film:'شاهد الجولة', demo:'عرض الشاشات', qr:'رمز التحميل', time:'٣٠ ثانية'
+}:{
+ title:'Read the Quran.<br><em>Recite by heart.</em>',
+ lead:'Mushafi follows your recitation word by word and shows you where to try again. Download the Tasmee model once to practice offline.',
+ free:'Free and ad-free', film:'Watch the tour', demo:'App screens', qr:'Show QR code', time:'30 seconds'
+};
+const brand='<a class="brand" href="'+base+'#top">'+logo+'<span>'+(ar?'مصحفي':'Mushafi')+'</span></a>';
 document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
  `
 <header id="top"><div class="wrap bar">${brand}<nav>${ids.map((id,i)=>'<a href="'+base+'#'+id+'">'+t.nav[i]+'</a>').join('')}</nav>
-<div class="controls"><div class="palette">${palette}</div><a id="lang" lang="${ar?'en':'ar'}" href="${ar?'en/':'./?lang=ar'}">${icon('globe')}${ar?'English':'العربية'}</a><button id="menu" aria-expanded="false" aria-label="${t.menu}">${icon('menu')}</button></div></div></header>
+<div class="controls"><div class="palette">${palette}</div><a id="lang" lang="${ar?'en':'ar'}" href="${location.protocol==='file:'?(ar?'en/index.html':'index.html?lang=ar'):(ar?'en/':'./?lang=ar')}">${icon('globe')}${ar?'English':'العربية'}</a>${appIsLive?'<a class="install" href="'+link('navigation')+'" aria-label="'+t.play+'">'+icon('down')+t.download+'</a>':''}<button id="menu"  aria-expanded="false" aria-label="${t.menu}">${icon('menu')}</button></div></div></header>
 <main id="main">
-<div class="wall"><section class="hero wrap"><div class="intro">
-<div class="tag">${icon('star')}${t.official}</div>
-<h1>${extra?t.name:t.name.replace(ar?' : ':' Quran','<br><em>'+(ar?'':'Quran'))+'</em>'}</h1>
-<h2>${t.headline}</h2><p>${t.lead}</p>
-<div class="actions">${store('hero')}<button id="watch">${icon('play')}${t.watch}</button></div><a class="shortcut" href="${base}#pages">${icon("book")}${t.jump}</a>
-</div><div class="stage"><div class="seal"></div><div class="phone">${image(ar?'daily-home-ar':'daily-home-en',t.home,true)}${ar?'<span class="dailyLine">اجعل للقرآن وقتًا كلّ يوم</span>':''}<video playsinline muted loop poster="assets/screenshots/daily-home-${ar?'ar':'en'}.webp" preload="none" aria-label="${t.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video></div></div>
+<div class="wall">
+<div class="vista" aria-hidden="true"></div>
+<section class="hero wrap">
+ <div class="intro">
+  <div class="tag">${icon('star')}${t.name}</div>
+  <h1>${words.title}</h1><p>${words.lead}</p>
+  <div class="actions">${store('hero')}<button id="watch" aria-haspopup="dialog">${icon('play')}<span>${words.film}<small>${words.time}</small></span></button></div>
+  <div class="under"><span>${words.free}</span>${appIsLive?'<button id="scan" aria-haspopup="dialog">'+words.qr+'</button>':''}</div>
+ </div>
+ <div class="stage">
+  <div class="arch" aria-hidden="true"></div>
+  <button class="phone shot" aria-label="${t.zoom} · ${t.home}">${image(ar?'daily-home-ar':'daily-home-en',t.home,true)}</button>
+ </div>
 </section></div>
+<dialog class="cinema" aria-label="${t.demo}">
+ <button class="dismiss" aria-label="${t.close}">×</button>
+ <div class="modes"><button aria-pressed="true">${words.film}</button><button aria-pressed="false">${words.demo}</button></div>
+ <video playsinline muted controls preload="none" aria-label="${words.film}" src="assets/tour.mp4"></video>
+ <video hidden playsinline muted controls preload="none" aria-label="${words.demo}"><source src="assets/demo.webm"><source src="assets/demo.mp4"></video>
+</dialog>
+<div class="wrap stats"></div>
 <section id="tasmee"><div class="wrap split">
 <div class="pitch">${heading(t.nav[0],t.tas)}
 <div class="scenes">${t.scenes.map(([name,description],i)=>'<button aria-pressed="'+(!i)+'"><b>0'+(i+1)+'</b><span>'+name+'<small>'+description+'</small></span></button>').join('')}</div>
-<aside>${t.offline} ${t.verify}</aside>${store('tasmee')}</div>
+<aside>${t.offline} ${t.verify}</aside>${store('tasmee')}<a class="shortcut" href="${base}#pages">${icon('book')}${t.jump}</a></div>
 <div class="poster" aria-live="polite">${photo('tasmee-1-'+(ar?'ar':'en'),t.scenes[0][0])}</div></div></section>
-<div class="wrap stats"></div>
 <section id="pages" class="wrap split reverse">
 <div>${heading(t.paper,t.paperHeading)}<p>${t.paperDesc}</p>
 <div class="pageColors">${colors.map((c,j)=>'<button data-paper="'+c+'" aria-pressed="'+(j===0)+'"><i style="background:'+inks[j]+'"></i>'+t.paperNames[j]+'</button>').join('')}</div>
@@ -67,7 +89,10 @@ ${tools(0)}${tools(6)}
 <div class="sticky" hidden>${store('sticky')}</div>`;
 
 const save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
-$('#lang').onclick=()=>save('mushafiLang',ar?'en':'ar');
+$('#lang').onclick=e=>{
+ save('mushafiLang',ar?'en':'ar');
+ if(location.hash) e.currentTarget.hash=location.hash;
+};
 $('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('nav').classList.toggle('show'));
 $('nav').onclick=()=>{if($('nav').classList.contains('show'))$('#menu').click()};
 function theme(k){
@@ -79,18 +104,58 @@ function theme(k){
  $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
 }
 theme(themes.includes(root.dataset.theme)?root.dataset.theme:matchMedia('(prefers-color-scheme:dark)').matches?'forest':'parchment');
-const v=$('video'),watch=$('#watch');
-watch.onclick=async()=>{
- if(v.paused){await v.play();v.style.opacity=1;watch.innerHTML=icon('pause')+t.pause;
- if(innerWidth<=760)document.querySelector(".actions").scrollIntoView({block:'start'})}
- else {v.pause();v.style.opacity=0;v.currentTime=0;watch.innerHTML=icon('play')+t.watch}
-};
-v.onclick=()=>watch.click();
-v.addEventListener('ended',()=>{v.style.opacity=0;watch.innerHTML=icon('play')+t.watch});
-
-function sticky(){$('.sticky').hidden=$('.hero').getBoundingClientRect().bottom>0||$('#download').getBoundingClientRect().top<innerHeight}
-addEventListener('scroll',sticky,{passive:true});sticky();
-fetch('data/catalog.json').then(r=>r.json()).then(({recordings,books,languages,translations})=>{
+const cinema=$('.cinema');
+const films=[...cinema.querySelectorAll('video')],modes=[...cinema.querySelectorAll('.modes button')];
+function playFilm(n){
+ films.forEach((video,i)=>{
+  video.hidden=n!==i;
+  modes[i].setAttribute('aria-pressed',n===i);
+  if(video.hidden)video.pause();
+  else video.play().catch(()=>{}); // Native controls remain available if autoplay is blocked.
+ });
+}
+modes.forEach((b,i)=>b.onclick=()=>playFilm(i));
+$('#watch').onclick=()=>{cinema.showModal();playFilm(0)};
+$('.dismiss').onclick=()=>cinema.close();
+cinema.onclose=()=>films.forEach(v=>{v.pause();if(v.readyState)v.currentTime=0});
+cinema.onclick=e=>{if(e.target===cinema)cinema.close()};
+if($('#scan')){
+ const code=document.createElement('dialog');
+ code.className='code';
+ code.setAttribute('aria-label',t.scan);
+ code.innerHTML='<button aria-label="'+t.close+'">×</button><img width="270" height="270" src="assets/play.svg" alt="'+t.scan+'"><strong>'+t.scan+'</strong>'+store('qr');
+ document.body.append(code);
+ $('#scan').onclick=()=>code.showModal();
+ code.onclick=e=>{if(e.target===code||e.target.closest('button'))code.close()};
+}
+if('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+ const reveal=new IntersectionObserver(entries=>entries.forEach(({target,isIntersecting})=>{
+  if(!isIntersecting)return;
+  target.animate([{opacity:.45,transform:'translateY(16px)'},{opacity:1,transform:'none'}],{duration:540,easing:'cubic-bezier(.2,.7,.2,1)'});
+  reveal.unobserve(target)
+ }));
+ document.querySelectorAll('section:not(.hero) h2,.cards article,.samples,.display').forEach(el=>reveal.observe(el));
+}
+function sticky(){
+ const show=$('.actions').getBoundingClientRect().bottom<0 && $('#download').getBoundingClientRect().top>innerHeight;
+ const bar=$('.sticky');
+ if(bar.hidden===show) bar.hidden=!show;
+}
+addEventListener('scroll',sticky,{passive:true});
+addEventListener('resize',sticky);sticky();
+// File previews cannot fetch JSON in Chrome. Use the matching bundled copy offline.
+function loadCatalog(){
+ if(location.protocol!=='file:')return fetch('data/catalog.json').then(r=>r.json());
+ return new Promise((resolve,reject)=>{
+  const script=document.createElement('script');
+  script.src='data/catalog.js';
+  script.onload=()=>resolve(window.mushafiCatalog);
+  script.onerror=reject;
+  document.head.append(script);
+ });
+}
+const catalog=loadCatalog();
+catalog.then(({recordings,books,languages,translations})=>{
 const keys=['hafs','warsh','qaloon','shubah'];
 $('.stats').innerHTML=[recordings.length,recordings.filter(a=>a[2]==114).length,keys.length,languages.length].map((n,i)=>'<div>'+icon(['audio','phones','book','globe'][i])+'<strong>'+n+'</strong><span>'+t.stats[i]+'</span></div>').join('');
 $('#languages').innerHTML=languages.map(x=>'<bdi>'+x.replace('_',' ')+'</bdi>').join('');
@@ -113,14 +178,19 @@ function tab(i){
  function show(){
  f.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-pressed',sel===j);b.onclick=()=>{sel=j;limit=5;show()}});
  const items=(i?books:recordings).filter(a=>(!sel||a[0]===keys[sel-1])&&normalize(a.join(' ')).includes(normalize($('input').value)));
- out.innerHTML=items.slice(0,i?10:limit).map(a=>i?'<div dir="auto">'+a[ar?0:1]+'</div>':'<div>'+icon('audio')+'<bdi>'+a[1]+'</bdi><small>'+t.riwayat[keys.indexOf(a[0])]+' · '+(a[2]===114?t.complete:a[2]+' '+t.surahs)+'</small></div>').join('')||t.empty;
+ out.innerHTML=items.slice(0,i?items.length:limit).map(a=>i?'<div dir="auto">'+a[ar?0:1]+'</div>':'<div>'+icon('audio')+'<bdi>'+a[1]+'</bdi><small>'+t.riwayat[keys.indexOf(a[0])]+' · '+(a[2]===114?t.complete:a[2]+' '+t.surahs)+'</small></div>').join('')||t.empty;
  if(!i&&items.length>limit){out.insertAdjacentHTML('beforeend','<button>'+t.more+' ('+items.length+')</button>');out.querySelector('button').onclick=()=>{limit+=12;show();out.querySelector('button')?.focus({preventScroll:true})}}
  }
  $('input').oninput=()=>{limit=5;show()};show();
 }
 buttons.forEach((b,i)=>b.onclick=()=>tab(i));tab(0)
+}).catch(()=>{
+ const retry=document.createElement('button');
+ retry.textContent=ar?'تعذّر تحميل المكتبة. أعد المحاولة':'Retry loading the library';
+ retry.onclick=()=>location.reload();
+ $('#filters').append(retry);
 });
-
+if(location.hash)catalog.finally(()=>requestAnimationFrame(()=>document.getElementById(location.hash.slice(1))?.scrollIntoView({behavior:'instant'}))).catch(()=>{});
 
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('show')){$('#menu').click();$('#menu').focus()}});
 
@@ -136,6 +206,33 @@ scenes.forEach((btn,i)=>btn.onclick=()=>{
  scenes.forEach(other=>other.setAttribute('aria-pressed',btn===other));
  $('.poster').innerHTML=photo('tasmee-'+(i+1)+'-'+(ar?'ar':'en'),t.scenes[i][0]);
 });
+// A scrollable shelf keeps all features in the document for search and keyboard users.
+for(const shelf of document.querySelectorAll('.cards')){
+ const cards=[...shelf.children],nav=document.createElement('div');
+ nav.className='browse';
+ nav.innerHTML='<button aria-label="'+(ar?'السابق':'Previous')+'">‹</button><output></output><button aria-label="'+(ar?'التالي':'Next')+'">›</button>';
+ shelf.before(nav);
+ const [prev,count,next]=nav.children;
+ if(root.dir==='rtl'){prev.textContent='›';next.textContent='‹'}
+ nav.dir='ltr';
+ if(root.dir==='rtl')nav.style.flexDirection='row-reverse';
+ function sync(){
+  const side=root.dir==='rtl'?'right':'left';
+  const start=shelf.getBoundingClientRect()[side];
+  const pos=cards.findIndex(card=>Math.abs(card.getBoundingClientRect()[side]-start)<card.offsetWidth/2);
+  if(pos<0)return;
+  const visible=Math.round(shelf.clientWidth/cards[0].offsetWidth);
+  count.textContent=(pos+1)+(visible>1?'–'+Math.min(pos+visible,cards.length):'')+' / '+cards.length;
+  prev.disabled=pos===0;
+  next.disabled=pos+visible>=cards.length;
+ }
+ for(const [button,delta] of [[prev,-1],[next,1]]){
+  button.onclick=()=>shelf.scrollBy({left:delta*(cards[1].offsetLeft-cards[0].offsetLeft),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+ }
+ shelf.addEventListener('scroll',sync,{passive:true});
+ new ResizeObserver(sync).observe(shelf);
+ sync();
+}
 const lightbox=document.createElement('dialog');
 lightbox.setAttribute('aria-label',t.zoom);
 lightbox.innerHTML='<button aria-label="'+t.close+'">×</button><div></div>';

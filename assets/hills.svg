@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 300" preserveAspectRatio="none">
+<defs>
+<linearGradient id="wash" x2="0" y2="1"><stop stop-color="#beaa70"/><stop offset="1" stop-color="#fff3ce"/></linearGradient>
+<linearGradient id="hill" x2="0" y2="1"><stop stop-color="#608f79"/><stop offset="1" stop-color="#1a5145"/></linearGradient>
+<g id="tower"><path d="M-6 0 -4 -86 -8 -94H8L4 -86 6 0ZM-4 -97V-110L0 -135 4 -110V-97Z"/><path d="M-6 -99H6V-93H-6Z"/></g>
+<g id="masjid">
+<use href="#tower" x="-61"/><use href="#tower" x="61"/>
+<path d="M-79 0V-33Q-69 -51 -50 -44Q-51 -57 -36 -58C-37 -82 -17 -87 0 -106C17 -87 37 -82 36 -58Q51 -57 50 -44Q69 -51 79 -33V0Z"/>
+<path d="M-1 -101V-117H1V-101ZM-4 -122Q-5 -114 5 -121Q0 -110 -4 -122"/></g>
+</defs>
+<path fill="url(#wash)" opacity=".43" d="M0 37 75 67 113 55 209 98 276 76 450 152 681 126 823 162 950 131 1039 150 1263 67 1318 103 1430 55 1485 74 1600 12V300H0Z"/>
+<path fill="#7c9981" opacity=".38" d="M0 83Q80 78 167 132L223 111 456 175 506 163 665 201 900 151 1000 171 1215 102 1363 132 1534 66 1600 93V300H0Z"/>
+<g fill="#427867" opacity=".63"><use href="#masjid" transform="translate(145 222) scale(.83)"/><path d="M0 174Q128 213 249 193T579 217Q709 187 830 219T1177 181Q1300 196 1404 142L1456 153 1600 108V300H0Z"/></g>
+<path fill="url(#hill)" d="M0 200C130 226 176 197 322 237S623 214 785 248S1154 210 1280 230S1470 194 1600 170V300H0Z"/>
+<path fill="#0c4036" d="M0 222C204 291 281 225 507 266S899 232 1073 269Q1411 277 1600 216V300H0Z"/>
+</svg>

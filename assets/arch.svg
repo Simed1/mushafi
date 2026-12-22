@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 660">
+<defs>
+<linearGradient id="edge" x2="0" y2="1"><stop stop-color="#bb8d3b"/><stop offset=".53" stop-color="#ffe6a3"/><stop offset="1" stop-color="#a77b39"/></linearGradient>
+<linearGradient id="jade" x2="0" y2="1"><stop stop-color="#0e483e"/><stop offset=".62" stop-color="#217566"/><stop offset="1" stop-color="#123e35"/></linearGradient>
+<path id="door" d="M270 16C220 73 48 88 48 249V480C48 692 492 692 492 480V249C492 88 320 73 270 16Z"/>
+<pattern id="tile" width="80" height="80" patternUnits="userSpaceOnUse">
+<g fill="none" stroke="#f7dd93" stroke-width=".85">
+<path d="M0 16 16 0H64L80 16V64L64 80H16L0 64ZM0 40 40 0 80 40 40 80Z"/>
+<path d="M16 16H64V64H16ZM40 0 52 28 80 40 52 52 40 80 28 52 0 40 28 28Z"/>
+</g></pattern>
+</defs>
+<g stroke="url(#edge)" fill="none">
+<use href="#door" transform="translate(-13.5 -16) scale(1.05)" opacity=".68"/>
+<use href="#door" fill="url(#jade)" stroke-width="3"/>
+<use href="#door" fill="url(#tile)" opacity=".24"/>
+<use href="#door" transform="translate(7 7) scale(.974)" opacity=".85"/>
+</g></svg>
