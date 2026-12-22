@@ -177,7 +177,7 @@ const t={
     ],
     [
       "Quran topics",
-      "Look up a subject or browse the alphabetical index."
+      "Search for a topic or browse categories to find related verses."
     ],
     [
       "Tafsir",

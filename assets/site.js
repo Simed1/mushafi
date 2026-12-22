@@ -13,7 +13,16 @@ function render(t,extra=false){
 const paths={"book":"M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20","mic":"M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8","audio":"M2 10v4M6 6v12M10 2v20M14 8v8M18 5v14M22 10v4","phones":"M3 15V11a9 9 0 0 1 18 0v4M3 13h4v8H5a2 2 0 0 1-2-2ZM21 13h-4v8h2a2 2 0 0 0 2-2Z","globe":"M21 12a9 9 0 1 1-18 0a9 9 0 1 1 18 0M3 12h18M12 3q-8 9 0 18q8-9 0-18","play":"M7 4v16l13-8Z","pause":"M8 5v14M16 5v14","menu":"M3 6h18M3 12h18M3 18h18","moon":"M21 14a9 9 0 1 1-11-11A9 9 0 0 0 21 14Z","down":"M12 3v13M6 10l6 6 6-6M4 18v3h16v-3","search":"M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6","share":"M5 13v8h14v-8M12 16V3M6 9l6-6 6 6","sun":"M17 12a5 5 0 1 1-10 0a5 5 0 1 1 10 0M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1 1M18 18l1 1M6 18l-1 1M19 5l-1 1","star":"M12 1l3 4h4v4l4 3-4 3v4h-4l-3 4-3-4H5v-4l-4-3 4-3V5h4Z"};
 const $=s=>document.querySelector(s),root=document.documentElement,l=root.lang,ar=l==='ar',base=location.protocol==='file:'?(ar?'index.html':'en/index.html'):extra?'./?lang='+l:ar?'./':'en/',ids=['tasmee','pages','library','daily','guide','faq'],themes=['forest','parchment','rose'];
 const icon=i=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[i]+'"/></svg>';
-const image=(s,alt,hero=false)=>'<picture><source type="image/webp" srcset="assets/screenshots/'+s+'.webp"><img '+(hero?'fetchpriority="high"':'loading="lazy"')+' '+(hero||/^tasmee-[1-4]/.test(s)?'width="1080" height="1920"':'width="900" height="1825"')+' src="assets/screenshots/'+s+'.png" alt="'+alt+'"></picture>';
+const screenLang=ar?'ar':'en';
+const initialTheme=themes.includes(root.dataset.theme)?root.dataset.theme:matchMedia('(prefers-color-scheme:dark)').matches?'forest':'parchment';
+const capture=name=>'samsung/'+name+'-'+screenLang;
+function image(s,alt,hero=false){
+ const phone=s.startsWith('samsung/');
+ const [width,height]=phone?[840,1752]:/^tasmee-[1-4]/.test(s)?[1080,1920]:[900,1825];
+ const path='assets/screenshots/'+s;
+ const source=phone?'':'<source type="image/webp" srcset="'+path+'.webp">';
+ return '<picture>'+source+'<img '+(hero?'fetchpriority="high"':'loading="lazy"')+' width="'+width+'" height="'+height+'" src="'+path+(phone?'.webp':'.png')+'" alt="'+alt+'"></picture>';
+}
 const logo='<img src="assets/logo.png" width="54" height="54" alt="">';
 const link=m=>playURL+'&referrer='+encodeURIComponent('utm_source=website&utm_medium='+m);
 const store=m=>appIsLive?'<a class="badge" href="'+link(m)+'"><img width="192" height="74" src="assets/play-'+(ar?'ar':'en')+'.png" alt="'+t.play+'"></a>':'<button type="button" class="soon" disabled>'+t.soon+'</button>';
@@ -25,10 +34,10 @@ const colors=['ivory','white','sepia','mint','navy','graphite','charcoal','black
 const inks=['#faf6ee','#ffffff','#f3e6c8','#e9f1e4','#0e1726','#262626','#161616','#000'];
 const tools=start=>{
  const names=['index','search','similar','topics','tafsir','tests','khatma','prayer','adhan','adhkar','tasbih','statistics'];
- return '<section id="'+(start?'daily':'study')+'" class="wrap gallery">'+heading(start?t.nav[3]:t.screen,start?t.daily:t.study)+'<div class="cards">'+t.cards.slice(start,start+6).map(([h,d],j)=>'<article><h3>'+h+'</h3><p>'+d+'</p>'+photo(names[start+j]+'-ar',h)+'</article>').join('')+'</div></section>';
+ return '<section id="'+(start?'daily':'study')+'" class="wrap gallery">'+heading(start?t.nav[3]:t.screen,start?t.daily:t.study)+'<div class="cards">'+t.cards.slice(start,start+6).map(([h,d],j)=>'<article><h3>'+h+'</h3><p>'+d+'</p>'+photo(capture(names[start+j]),h)+'</article>').join('')+'</div></section>';
 };
 const msg='https://wa.me/?text='+encodeURIComponent(t.msg+'\n'+siteURL+(extra?'?lang='+l:ar?'':'en/'));
-const faq=(a,how)=>a.map(([q,d,...rest],i)=>'<details><summary>'+(how?icon(['mic','down','book','search','moon'][i]):'')+q+'</summary>'+(how?'<div class="how">'+steps([q,d,...rest])+photo(['tasmee-ar','surah-download-ar','khatma-ar','search-ar','adhan-ar'][i],q)+'</div>':'<p>'+(d||t.offline+' '+t.verify)+'</p>')+'</details>').join('');
+const faq=(a,how)=>a.map(([q,d,...rest],i)=>'<details><summary>'+(how?icon(['mic','down','book','search','moon'][i]):'')+q+'</summary>'+(how?'<div class="how">'+steps([q,d,...rest])+photo(i===0?'tasmee-2-'+screenLang:capture(['','surah-download','khatma','search','adhan'][i]),q)+'</div>':'<p>'+(d||t.offline+' '+t.verify)+'</p>')+'</details>').join('');
 const words=ar?{
  title:'اقرأ وِردك<br><em>وسمّع من حفظك</em>',
  lead:'يتابع مصحفي تلاوتك كلمةً كلمة، ويُنبّهك إلى مواضع المراجعة. نزّل نموذج التسميع مرة واحدة، ثم سمّع دون إنترنت.',
@@ -55,7 +64,7 @@ document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
  </div>
  <div class="stage">
   <div class="arch" aria-hidden="true"></div>
-  <button class="phone shot" aria-label="${t.zoom} · ${t.home}">${image(ar?'daily-home-ar':'daily-home-en',t.home,true)}</button>
+  <button class="phone shot" aria-label="${t.zoom} · ${t.home}">${image(capture(initialTheme),t.home,true)}</button>
  </div>
 </section></div>
 <dialog class="cinema" aria-label="${t.demo}">
@@ -79,7 +88,7 @@ document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
 <div class="shelf"><div><div id="filters"></div><div id="results" tabindex="0"></div></div><div id="preview"></div></div><div id="related"></div></section></div>
 ${tools(0)}${tools(6)}
 <div class="band"><section class="wrap center" id="themes">${heading(t.lang,t.themes)}
-<div class="samples">${themes.map((k,i)=>'<button data-color="'+k+'">'+image(k==='forest'?'home-ar':'home-'+k,t.home)+'<strong>'+t.colors[i]+'</strong></button>').join('')}</div><a class="themeLink" href="${base}#pages">${icon("book")}${t.jump}</a><div id="languages"></div></section></div>
+<div class="samples">${themes.map((k,i)=>'<button data-color="'+k+'">'+image(capture(k),t.home+' · '+t.colors[i])+'<strong>'+t.colors[i]+'</strong></button>').join('')}</div><a class="themeLink" href="${base}#pages">${icon("book")}${t.jump}</a><div id="languages"></div></section></div>
 <section class="wrap" id="guide"><div>${heading(t.nav[4],t.guide)}${faq(t.how,true)}</div></section>
 <section class="wrap group"><div><h2>${t.teacher}</h2><p>${t.group}</p></div><a class="cta" href="${msg}">${icon('share')}${t.share}</a></section>
 <section class="wrap split questions" id="faq"><div><h2>${t.why}</h2>${steps(['',...t.reasons])}</div><div><h2>${t.nav[5]}</h2>${faq(t.faq,false)}</div></section>
@@ -97,13 +106,19 @@ $('#menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('nav').clas
 $('nav').onclick=()=>{if($('nav').classList.contains('show'))$('#menu').click()};
 function theme(k){
  root.dataset.theme=k;
+ const hero=$('.stage .phone');
+ const img=hero.querySelector('img');
+ const src='assets/screenshots/'+capture(k)+'.webp';
+ if(img.getAttribute('src')!==src)img.src=src;
+ img.alt=t.home+' · '+t.colors[themes.indexOf(k)];
+ hero.setAttribute('aria-label',t.zoom+' · '+img.alt);
  document.querySelectorAll('[data-color]').forEach(b=>{
  b.setAttribute('aria-pressed',b.dataset.color===k);
  b.onclick=()=>{theme(b.dataset.color);save('mushafiTheme',b.dataset.color)};
  });
  $('meta[name=theme-color]').content=getComputedStyle(root).getPropertyValue('--bg').trim();
 }
-theme(themes.includes(root.dataset.theme)?root.dataset.theme:matchMedia('(prefers-color-scheme:dark)').matches?'forest':'parchment');
+theme(initialTheme);
 const cinema=$('.cinema');
 const films=[...cinema.querySelectorAll('video')],modes=[...cinema.querySelectorAll('.modes button')];
 function playFilm(n){
@@ -162,9 +177,9 @@ $('#languages').innerHTML=languages.map(x=>'<bdi>'+x.replace('_',' ')+'</bdi>').
 const buttons=[...document.querySelectorAll('[data-tab]')],f=$('#filters'),out=$('#results');
 function tab(i){
  buttons.forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
- $('#preview').innerHTML=photo([ar?'audio-library-ar':'audio-library-en','library-ar','translations-ar','editions-ar'][i],i===1?t.tabs[1]:t.pics[i])
+ $('#preview').innerHTML=photo(capture(['audio-library','library','translations','editions'][i]),i===1?t.tabs[1]:t.pics[i])
 ;
- $('#related').innerHTML=(i===0||i===1?'<div class="related"><strong>'+(i?t.type:t.listen)+'</strong><p>'+(i?t.typeDesc:t.player)+'</p>'+photo(i?'settings-ar':'recitations-ar',i?t.type:t.listen)+'</div>':'');
+ $('#related').innerHTML=(i===0||i===1?'<div class="related"><strong>'+(i?t.type:t.listen)+'</strong><p>'+(i?t.typeDesc:t.player)+'</p>'+photo(capture(i?'settings':'recitations'),i?t.type:t.listen)+'</div>':'');
  f.innerHTML='';out.className='list list'+i;
  if(i>1){
  f.innerHTML=i===2?'<p>'+t.trans+'</p><bdi>English</bdi>':'';
@@ -204,7 +219,7 @@ document.querySelectorAll('[data-paper]').forEach((btn,j)=>btn.onclick=()=>{
 const scenes=[...document.querySelectorAll('.scenes button')];
 scenes.forEach((btn,i)=>btn.onclick=()=>{
  scenes.forEach(other=>other.setAttribute('aria-pressed',btn===other));
- $('.poster').innerHTML=photo('tasmee-'+(i+1)+'-'+(ar?'ar':'en'),t.scenes[i][0]);
+ $('.poster').innerHTML=photo(i===3?capture('controls'):'tasmee-'+(i+1)+'-'+screenLang,t.scenes[i][0]);
 });
 // A scrollable shelf keeps all features in the document for search and keyboard users.
 for(const shelf of document.querySelectorAll('.cards')){
