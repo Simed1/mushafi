@@ -1,168 +1,189 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy Policy – Mushafi | سياسة الخصوصية – مصحفي</title>
-<meta name="description" content="How Mushafi Quran &amp; Recitation handles your information. سياسة الخصوصية لتطبيق مصحفي.">
-<link rel="canonical" href="https://mushafiapp.org/privacy.html">
+<title>Privacy Policy | Mushafi</title>
+<meta name="description" content="Privacy policy for the Mushafi Quran &amp; Recitation app: approximate location only, no account, recitation processed on your device. سياسة الخصوصية لتطبيق مصحفي.">
 <meta name="theme-color" content="#f6efdd">
+<link rel="canonical" href="https://mushafiapp.org/privacy.html">
 <link rel="icon" href="assets/favicon.png">
-<script>
-// One language at a time, chosen by the address (#ar, #en or a section), then by the visitor's saved choice. Without JavaScript both show.
-(function(){var d=document.documentElement,s={};try{s=localStorage}catch(e){}
-var dark=window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches;
-d.dataset.theme=/^(forest|parchment|rose)$/.test(s.mushafiTheme)?s.mushafiTheme:dark?'forest':'parchment';
-window.showLang=function(){var h=location.hash.slice(1),l=h?(/^ar(-|$)/.test(h)?'ar':'en'):s.mushafiLang||(/^ar/.test(navigator.language)?'ar':'en');
-l=l==='ar'?'ar':'en';d.dataset.show=d.lang=l;d.dir=l==='ar'?'rtl':'ltr'};showLang()})()
-</script>
-<link rel="stylesheet" href="assets/legal.css">
+<script>(function(r){r.className='js';var h=location.hash.slice(1),s='',t='';try{s=localStorage.mushafiLang;t=localStorage.mushafiTheme}catch(e){}r.lang=h?(/^ar(-|$)/.test(h)?'ar':'en'):s==='ar'||s==='en'?s:/^ar/.test(navigator.language)?'ar':'en';r.dir=r.lang==='ar'?'rtl':'ltr';if(t)r.dataset.theme=t})(document.documentElement)</script>
+<link rel="stylesheet" href="assets/style.css?v=3">
+<script src="assets/legal.js" defer></script>
 </head>
-<body>
-<a class="skip" href="#main"><span data-lang="en" lang="en">Skip to content</span><span data-lang="ar" lang="ar">تخطَّ إلى المحتوى</span></a>
+<body data-title-en="Privacy Policy | Mushafi" data-title-ar="سياسة الخصوصية | مصحفي">
 <header><div class="wrap bar">
-  <a class="brand" href="./"><img src="assets/logo.png" width="46" height="46" alt=""><span data-lang="en" lang="en">Mushafi Quran &amp; Recitation</span><span data-lang="ar" lang="ar">مصحفي : قرآن و تسميع</span></a>
-  <div class="controls"><div class="palette"><button class="swatch forest" data-color="forest" aria-label="Forest · الغابة"></button><button class="swatch parchment" data-color="parchment" aria-label="Parchment · الرَّق"></button><button class="swatch rose" data-color="rose" aria-label="Rose · الورد"></button></div>
-  <a class="lang" data-lang="en" lang="ar" href="#ar">العربية</a><a class="lang" data-lang="ar" lang="en" href="#en">English</a></div>
+  <a class="brand" data-l="en" lang="en" href="en/"><img src="assets/logo.png" width="44" height="44" alt="">Mushafi</a>
+  <a class="brand" data-l="ar" lang="ar" href="./"><img src="assets/logo.png" width="44" height="44" alt="">مصحفي</a>
+  <div class="controls">
+    <div class="palette"><button class="swatch forest" data-color="forest" aria-label="Green · أخضر"></button><button class="swatch parchment" data-color="parchment" aria-label="Sand · رملي"></button><button class="swatch rose" data-color="rose" aria-label="Rose · وردي"></button></div>
+    <a class="lang" data-l="en" lang="ar" href="#ar">العربية</a><a class="lang" data-l="ar" lang="en" href="#en">English</a>
+  </div>
 </div></header>
-<main id="main">
-<div id="en" data-lang="en" lang="en" dir="ltr">
-<div class="hero"><div class="wrap">
-  <div class="tag">Mushafi Quran &amp; Recitation</div>
-  <h1>Privacy Policy</h1>
-  <p class="lead">You can use Mushafi without an account. Some features connect to outside services, explained below.</p>
-  <p class="meta">Developer: Simed1 · Privacy contact: <a href="mailto:sidimohamedebnou@gmail.com">sidimohamedebnou@gmail.com</a><br>Effective date: 22 December 2026</p>
-  <div class="facts"><div class="fact key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21ZM14.500 9.500a2.500 2.500 0 1 1-5 0a2.500 2.500 0 1 1 5 0"/></svg><b>Approximate location only</b>For prayer times, Qibla and the name of your city, only if you allow it. From version 1.0.1.</div><div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0"/></svg><b>No account</b>The app does not ask for your name, email address or phone number.</div><div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 18.500h2"/></svg><b>Kept on your device</b>Your reading position, bookmarks, notes and settings are stored on your phone.</div><div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><b>Your recitation</b>Processed on your device by Quran Lab. The audio is sent only if you choose to share it.</div></div>
-</div></div>
-<div class="wrap layout">
-<nav class="toc" aria-label="Contents"><b>Contents</b><ol><li><a href="#about">1. About this policy</a></li><li><a href="#reading">2. Reading activity and settings</a></li><li><a href="#location">3. Location, prayer times and Qibla</a></li><li><a href="#mic">4. Microphone and voice features</a></li><li><a href="#downloads">5. Downloads and sharing</a></li><li><a href="#summary">6. Summary table</a></li><li><a href="#security">7. Security</a></li><li><a href="#retention">8. Retention and deletion</a></li><li><a href="#choices">9. Your choices</a></li><li><a href="#children">10. Children</a></li><li><a href="#changes">11. Changes to this policy</a></li><li><a href="#contact">12. Contact</a></li></ol></nav>
-<div class="body">
-<section id="about">
-  <h2>1. About this policy</h2>
-  <p>Mushafi is an Android app for reading, listening to, and studying the Quran. This policy explains what information the app uses, when information may leave your device, and how you can manage it. It applies to the Mushafi app and this website.</p>
+<main>
+<div id="en" data-doc="en" data-l="en" lang="en" dir="ltr">
+<div class="hero"><div class="wrap"><span class="tag">Your privacy</span><h1>Privacy Policy</h1><p>How Mushafi Quran &amp; Recitation handles your information, in plain words.</p><span class="date">Effective 22 December 2026</span><p class="by">Mushafi Quran &amp; Recitation, by Simed1</p></div></div>
+<ul class="wrap glance"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.7 3.7-5.5 7.5-5.500s6.7 1.8 7.5 5.5"/></svg><b>No account needed</b>Your reading and settings stay on your device.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.7 6.8-8.2 6.8-11.200a6.8 6.8 0 1 0-13.6 0C5.2 12.8 7.5 16.3 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><b>Approximate location only</b>For prayer times, Qibla and your city. It is optional.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><b>Recitation on your device</b>Your audio is sent only if you choose to share it.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.500c0 4.5-3.1 7.9-7.5 9.5-4.4-1.6-7.5-5-7.5-9.500V6zM8.8 12l2.3 2.3 4.2-4.4"/></svg><b>Never sold</b>We do not sell your personal information.</li></ul>
+<div class="wrap page">
+<details class="toc" open><summary>Contents</summary><ol><li><a href="#about">About this policy</a></li><li><a href="#reading">Reading activity and settings</a></li><li><a href="#location">Location, prayer times and Qibla</a></li><li><a href="#mic">Microphone and voice features</a></li><li><a href="#downloads">Downloads and sharing</a></li><li><a href="#summary">Summary</a></li><li><a href="#security">Security</a></li><li><a href="#retention">Retention and deletion</a></li><li><a href="#choices">Your choices</a></li><li><a href="#children">Children</a></li><li><a href="#changes">Changes to this policy</a></li><li><a href="#contact">Contact</a></li></ol></details>
+<div class="sheet">
+<section id="about"><h2><span>1</span>About this policy</h2>
+<p>Mushafi Quran &amp; Recitation is an Android app for reading, listening to, and studying the Quran. This policy explains what information the app uses, when information may leave your device, and how you can manage it. It applies to the Mushafi app and this website.</p>
 </section>
-<section id="reading">
-  <h2>2. Reading activity and settings</h2>
-  <p>Mushafi stores your reading position, bookmarks, notes, khatmah progress, dhikr progress, preferences, and downloaded content on your device. You can use the app without creating a Mushafi account, and the app does not ask for your name, email address, or phone number.</p>
-  <p>If Android backup or device transfer is enabled, Android may include selected settings and reading data in a backup or transfer. You can manage these copies through your device or backup provider settings.</p>
+<section id="reading"><h2><span>2</span>Reading activity and settings</h2>
+<p>Mushafi stores your reading position, bookmarks, notes, khatmah progress, dhikr progress, preferences, and downloaded content on your device. You can use the app without creating a Mushafi account, and the app does not ask for your name, email address, or phone number.</p>
+<p>If Android backup or device transfer is enabled, Android may include selected settings and reading data in a backup or transfer. You can manage these copies through your device or backup provider settings.</p>
 </section>
-<section id="location">
-  <h2>3. Location, prayer times and Qibla</h2>
-  <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21ZM14.500 9.500a2.500 2.500 0 1 1-5 0a2.500 2.500 0 1 1 5 0"/></svg><div><b>From version 1.0.1: approximate location only.</b> Mushafi does not ask for your precise location.</div></div>
-  <p>If you grant location permission, Mushafi uses your approximate location to calculate prayer times or determine the Qibla direction. Starting with version 1.0.1, the app no longer asks for your precise location; version 1.0 could use it if you allowed it. These calculations run on your device. A saved prayer location may be retained on your device so the app can calculate prayer times again. To show the name of your city, or to find a city you type, the app asks the address lookup service on your Android phone. That service, usually provided by Google, may receive this location or the city name over the internet and handles it under its own privacy policy. The Qibla feature also uses your device's compass and motion sensors on your device.</p>
-  <p>Location is optional. You can revoke location access at any time in Android settings.</p>
+<section id="location"><h2><span>3</span>Location, prayer times and Qibla</h2>
+<div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.7 6.8-8.2 6.8-11.200a6.8 6.8 0 1 0-13.6 0C5.2 12.8 7.5 16.3 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><p><b>Approximate location only</b>Starting with version 1.0.1, Mushafi asks only for your approximate location. It never asks for your precise location.</p></div>
+<p>If you grant location permission, the app uses your approximate location to calculate prayer times and the Qibla direction. These calculations run on your device. A saved prayer location may be retained on your device so the app can calculate prayer times again.</p>
+<p>To show the name of your city, or to find a city you type, the app asks the address lookup service on your Android phone. That service, usually provided by Google, may receive this location or the city name over the internet, and handles it under its own privacy policy.</p>
+<p>The Qibla feature also uses your device's compass and motion sensors, on your device.</p>
+<p>Location is optional. You can set your city by hand instead, and you can revoke location access at any time in Android settings.</p>
+<p>The earlier version 1.0 could use your precise location if you allowed it. Updating to version 1.0.1 ends that.</p>
 </section>
-<section id="mic">
-  <h2>4. Microphone and voice features</h2>
-  <h3>Recitation practice (التسميع)</h3>
-  <p>When you start a recitation session and grant microphone access, Mushafi uses Quran Lab's TajweedFormer to process your recitation on your device. The service uses an internet connection to download and verify the recognition model and to renew access. Quran Lab also receives usage statistics and technical diagnostics, such as session counts, durations, and failures. If a recording-sharing option is available, your recitation audio is sent only when you choose to share it. Quran Lab handles the information it receives under its own privacy policy.</p>
-  <h3>Voice search</h3>
-  <p>When you choose voice search, Mushafi opens the speech recognition service available on your Android device and uses the text it returns to search the Quran. That service may process your audio on its servers under its own privacy policy. You can use typed search instead.</p>
-  <p>You can revoke microphone access at any time in Android settings.</p>
+<section id="mic"><h2><span>4</span>Microphone and voice features</h2>
+<h3>Recitation practice (Tasmee)</h3>
+<p>When you start a recitation session and grant microphone access, Mushafi uses Quran Lab's TajweedFormer to process your recitation on your device. The service uses an internet connection to download and verify the recognition model and to renew access. Quran Lab also receives usage statistics and technical diagnostics, such as session counts, durations, and failures. If a recording-sharing option is available, your recitation audio is sent only when you choose to share it. Quran Lab handles the information it receives under its own privacy policy.</p>
+<h3>Voice search</h3>
+<p>When you choose voice search, Mushafi opens the speech recognition service available on your Android device and uses the text it returns to search the Quran. That service may process your audio on its servers under its own privacy policy. You can use typed search instead.</p>
+<p>You can revoke microphone access at any time in Android settings.</p>
 </section>
-<section id="downloads">
-  <h2>5. Downloads and sharing</h2>
-  <p>When you stream or download Quran resources, such as recitations, tafsir, fonts, or prayer alert recordings, the app connects to the servers that provide those resources. Those servers receive standard connection information, such as your IP address and the file requested.</p>
-  <p>If you choose to share a verse, image, or other content, Android passes the selected content to the app you choose. That app handles the content under its own privacy policy.</p>
-  <p>We do not sell your personal information.</p>
+<section id="downloads"><h2><span>5</span>Downloads and sharing</h2>
+<p>When you stream or download Quran resources, such as recitations, tafsir, fonts, or prayer alert recordings, the app connects to the servers that provide those resources. Those servers receive standard connection information, such as your IP address and the file requested.</p>
+<p>If you choose to share a verse, image, or other content, Android passes the selected content to the app you choose. That app handles the content under its own privacy policy.</p>
+<p>We do not sell your personal information.</p>
 </section>
-<section id="summary">
-  <h2>6. Summary table</h2>
-  <table>
-    <tr><th>Information</th><th>Purpose</th><th>Where it goes</th></tr>
-    <tr><td>Reading position, bookmarks, notes, khatmah and dhikr progress, preferences, downloads</td><td>Continue reading and remember your settings</td><td>Stored on your device. May be included in Android backup or transfer if enabled.</td></tr>
-    <tr><td>Location (optional)</td><td>Prayer times and Qibla</td><td>Calculated on your device. A saved prayer location may stay on your device. The address lookup service on your phone may receive it to find the city name.</td></tr>
-    <tr><td>Compass and motion sensors</td><td>Qibla direction</td><td>Used on your device</td></tr>
-    <tr><td>Recitation audio (التسميع)</td><td>Recitation practice</td><td>Processed on your device by Quran Lab. Sent only if you choose to share a recording.</td></tr>
-    <tr><td>Recitation usage statistics and diagnostics</td><td>Operate the recognition service</td><td>Quran Lab</td></tr>
-    <tr><td>Voice search audio</td><td>Search the Quran by voice</td><td>Your device's speech recognition service</td></tr>
-    <tr><td>IP address and requested file</td><td>Streaming and downloading resources</td><td>The servers that provide those resources</td></tr>
-    <tr><td>Content you choose to share</td><td>Sharing</td><td>The app you choose</td></tr>
-    <tr><td>Your email and message, if you contact us</td><td>Reply and handle your request</td><td>The developer</td></tr>
-  </table>
+<section id="summary"><h2><span>6</span>Summary</h2>
+<table><thead><tr><th>Information</th><th>Why</th><th>Where it goes</th></tr></thead><tbody>
+<tr><td>Reading position, bookmarks, notes, khatmah and dhikr progress, preferences, downloads</td><td data-h="Why">To continue reading and remember your settings</td><td data-h="Where it goes">Stored on your device. May be included in Android backup or transfer if enabled.</td></tr>
+<tr><td>Approximate location (optional)</td><td data-h="Why">Prayer times, Qibla and the name of your city</td><td data-h="Where it goes">Calculated on your device, where a prayer location may be saved. The address lookup service on your phone may receive it to find the city name.</td></tr>
+<tr><td>Compass and motion sensors</td><td data-h="Why">Qibla direction</td><td data-h="Where it goes">Used on your device</td></tr>
+<tr><td>Recitation audio (Tasmee)</td><td data-h="Why">Recitation practice</td><td data-h="Where it goes">Processed on your device by Quran Lab. Sent only if you choose to share a recording.</td></tr>
+<tr><td>Recitation usage statistics and diagnostics</td><td data-h="Why">To operate the recognition service</td><td data-h="Where it goes">Quran Lab</td></tr>
+<tr><td>Voice search audio</td><td data-h="Why">To search the Quran by voice</td><td data-h="Where it goes">Your device's speech recognition service</td></tr>
+<tr><td>IP address and requested file</td><td data-h="Why">Streaming and downloading resources</td><td data-h="Where it goes">The servers that provide those resources</td></tr>
+<tr><td>Content you choose to share</td><td data-h="Why">Sharing</td><td data-h="Where it goes">The app you choose</td></tr>
+<tr><td>Your email and message, if you contact us</td><td data-h="Why">To reply and handle your request</td><td data-h="Where it goes">The developer</td></tr>
+</tbody></table>
 </section>
-<section id="security">
-  <h2>7. Security</h2>
-  <p>HTTPS is used for network transfers. Data the app stores on your device is kept in the app's private storage, protected by Android.</p>
+<section id="security"><h2><span>7</span>Security</h2>
+<p>HTTPS is used for network transfers. Data the app stores on your device is kept in the app's private storage, protected by Android.</p>
 </section>
-<section id="retention">
-  <h2>8. Retention and deletion</h2>
-  <p>Mushafi keeps local reading data and settings for as long as they are stored on your device. You can delete individual notes, bookmarks, and supported downloads from within the app. Android's app storage controls can remove local app data. Backup copies and files saved separately on your device may need to be managed through Android or your backup provider.</p>
-  <p>External services handle information they receive under their own retention policies. If you have a question about information sent through a Mushafi feature or want to request deletion, contact us at the email address below. Step-by-step instructions are on our <a href="delete-data.html">Data Deletion page</a>.</p>
+<section id="retention"><h2><span>8</span>Retention and deletion</h2>
+<p>Mushafi keeps local reading data and settings for as long as they are stored on your device. You can delete individual notes, bookmarks, and supported downloads from within the app. Android's app storage controls can remove local app data. Backup copies and files saved separately on your device may need to be managed through Android or your backup provider.</p>
+<p>External services handle information they receive under their own retention policies. If you have a question about information sent through a Mushafi feature or want to request deletion, contact us at the email address below. Step-by-step instructions are on our <a href="delete-data.html#en">data deletion page</a>.</p>
 </section>
-<section id="choices">
-  <h2>9. Your choices</h2>
-  <ul>
-    <li>Allow or deny location and microphone access, and change your choice later in <i>Settings → Apps → Mushafi → Permissions</i>.</li>
-    <li>Use typed search instead of voice search.</li>
-    <li>Choose whether to share a recitation recording, if that option is available.</li>
-    <li>Delete notes, bookmarks, and downloads in the app, or clear all app data.</li>
-    <li>Manage Android backup and device transfer in your device settings.</li>
-  </ul>
+<section id="choices"><h2><span>9</span>Your choices</h2>
+<ul>
+<li>Allow or deny location and microphone access, and change your choice later in Settings → Apps → Mushafi → Permissions.</li>
+<li>Set your city by hand instead of sharing your location.</li>
+<li>Use typed search instead of voice search.</li>
+<li>Choose whether to share a recitation recording, if that option is available.</li>
+<li>Delete notes, bookmarks, and downloads in the app, or clear all app data.</li>
+<li>Manage Android backup and device transfer in your device settings.</li>
+</ul>
 </section>
-<section id="children">
-  <h2>10. Children</h2>
-  <p>Mushafi does not require an account and does not ask for personal details such as name, email, or phone number. If you believe a child has sent us personal information by email, contact us and we will delete it.</p>
+<section id="children"><h2><span>10</span>Children</h2>
+<p>Mushafi does not require an account and does not ask for personal details such as name, email, or phone number. If you believe a child has sent us personal information by email, contact us and we will delete it.</p>
 </section>
-<section id="changes">
-  <h2>11. Changes to this policy</h2>
-  <p>We will post any changes on this page and update the effective date.</p>
+<section id="changes"><h2><span>11</span>Changes to this policy</h2>
+<p>We will post any changes on this page and update the effective date.</p>
+<p>22 December 2026: the app now uses approximate location only, and we explained how the name of your city is found.</p>
 </section>
-<section id="contact">
-  <h2>12. Contact</h2>
-  <p>Developer: Simed1<br>Email: <a href="mailto:sidimohamedebnou@gmail.com">sidimohamedebnou@gmail.com</a><br>If you email us, we use your email address and the information you provide to respond and handle your request.</p>
+<section id="contact"><h2><span>12</span>Contact</h2>
+<p>Developer: Simed1<br>Email: <a href="mailto:sidimohamedebnou@gmail.com" dir="ltr">sidimohamedebnou@gmail.com</a></p>
+<p>If you email us, we use your email address and the information you provide to respond and handle your request.</p>
 </section>
 </div></div>
 </div>
-<div id="ar" data-lang="ar" lang="ar" dir="rtl">
-<div class="hero"><div class="wrap">
-  <div class="tag">مصحفي : قرآن و تسميع</div>
-  <h1>سياسة الخصوصية</h1>
-  <p class="lead">مصحفي تطبيق أندرويد لقراءة القرآن الكريم والاستماع إليه ودراسته. توضّح هذه السياسة المعلومات التي يستخدمها التطبيق، ومتى قد تغادر جهازك، وكيف يمكنك إدارتها.</p>
-  <p class="meta">المطوّر: Simed1 · للتواصل بشأن الخصوصية: <a href="mailto:sidimohamedebnou@gmail.com">sidimohamedebnou@gmail.com</a><br>تاريخ السريان: 22 ديسمبر 2026</p>
-  <div class="facts"><div class="fact key"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21ZM14.500 9.500a2.500 2.500 0 1 1-5 0a2.500 2.500 0 1 1 5 0"/></svg><b>الموقع التقريبي فقط</b>لمواقيت الصلاة والقبلة واسم مدينتك، إن سمحت بذلك. ابتداءً من الإصدار 1.0.1.</div><div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8a4 4 0 1 1-8 0a4 4 0 1 1 8 0M4 21a8 8 0 0 1 16 0"/></svg><b>بلا حساب</b>لا يطلب التطبيق اسمك ولا بريدك ولا رقم هاتفك.</div><div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 2h10a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1ZM11 18.500h2"/></svg><b>محفوظة على جهازك</b>موضع قراءتك وعلاماتك وملاحظاتك وإعداداتك محفوظة على هاتفك.</div><div class="fact"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5a3 3 0 0 1 6 0v7a3 3 0 0 1-6 0ZM5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></svg><b>تلاوتك</b>تُعالج على جهازك بمحرك Quran Lab، ولا يُرسل صوتك إلا إذا اخترت مشاركته.</div></div>
-</div></div>
-<div class="wrap layout">
-<nav class="toc" aria-label="المحتويات"><b>المحتويات</b><ol><li><a href="#ar-reading">١. نشاط القراءة والإعدادات</a></li><li><a href="#ar-location">٢. الموقع ومواقيت الصلاة والقبلة</a></li><li><a href="#ar-mic">٣. الميكروفون والميزات الصوتية</a></li><li><a href="#ar-downloads">٤. التنزيلات والمشاركة</a></li><li><a href="#ar-retention">٥. الاحتفاظ والحذف</a></li><li><a href="#ar-changes">٦. التعديلات</a></li></ol></nav>
-<div class="body">
-<section id="ar-reading">
-  <h2>١. نشاط القراءة والإعدادات</h2>
-  <p>يحفظ مصحفي موضع قراءتك والعلامات والملاحظات وتقدّم الختمة والأذكار وتفضيلاتك والمحتوى المنزّل على جهازك. يمكنك استخدام التطبيق دون إنشاء حساب. وإذا كان النسخ الاحتياطي أو نقل البيانات في أندرويد مفعّلًا، فقد يُضمّن أندرويد بعض الإعدادات وبيانات القراءة في النسخة الاحتياطية أو النقل، ويمكنك إدارة ذلك من إعدادات جهازك أو مزوّد النسخ الاحتياطي.</p>
+<div id="ar" data-doc="ar" data-l="ar" lang="ar" dir="rtl">
+<div class="hero"><div class="wrap"><span class="tag">خصوصيتك</span><h1>سياسة الخصوصية</h1><p>كيف يتعامل تطبيق مصحفي مع معلوماتك، بعبارة واضحة.</p><span class="date">تسري من 22 ديسمبر 2026</span><p class="by">مصحفي : قرآن و تسميع، من تطوير Simed1</p></div></div>
+<ul class="wrap glance"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4.5 20c.8-3.7 3.7-5.5 7.5-5.500s6.7 1.8 7.5 5.5"/></svg><b>دون حساب</b>تبقى قراءتك وإعداداتك على جهازك.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.7 6.8-8.2 6.8-11.200a6.8 6.8 0 1 0-13.6 0C5.2 12.8 7.5 16.3 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><b>الموقع التقريبي فقط</b>لمواقيت الصلاة والقبلة ومدينتك، وهو اختياري.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11.500a6.5 6.5 0 0 0 13 0M12 18v3"/></svg><b>التسميع على جهازك</b>لا يُرسل صوتك إلا إذا اخترت مشاركته.</li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7.5 3v5.500c0 4.5-3.1 7.9-7.5 9.5-4.4-1.6-7.5-5-7.5-9.500V6zM8.8 12l2.3 2.3 4.2-4.4"/></svg><b>لا نبيع بياناتك</b>لا نبيع معلوماتك الشخصية.</li></ul>
+<div class="wrap page">
+<details class="toc" open><summary>المحتويات</summary><ol><li><a href="#ar-about">عن هذه السياسة</a></li><li><a href="#ar-reading">نشاط القراءة والإعدادات</a></li><li><a href="#ar-location">الموقع ومواقيت الصلاة والقبلة</a></li><li><a href="#ar-mic">الميكروفون والميزات الصوتية</a></li><li><a href="#ar-downloads">التنزيلات والمشاركة</a></li><li><a href="#ar-summary">الخلاصة</a></li><li><a href="#ar-security">الأمان</a></li><li><a href="#ar-retention">الاحتفاظ والحذف</a></li><li><a href="#ar-choices">خياراتك</a></li><li><a href="#ar-children">الأطفال</a></li><li><a href="#ar-changes">تعديل هذه السياسة</a></li><li><a href="#ar-contact">التواصل</a></li></ol></details>
+<div class="sheet">
+<section id="ar-about"><h2><span>1</span>عن هذه السياسة</h2>
+<p>مصحفي تطبيق أندرويد لقراءة القرآن الكريم والاستماع إليه ودراسته. توضّح هذه السياسة المعلومات التي يستخدمها التطبيق، ومتى قد تغادر جهازك، وكيف يمكنك إدارتها. وهي تسري على تطبيق مصحفي وعلى هذا الموقع.</p>
 </section>
-<section id="ar-location">
-  <h2>٢. الموقع ومواقيت الصلاة والقبلة</h2>
-  <div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.800 12 21 12 21ZM14.500 9.500a2.500 2.500 0 1 1-5 0a2.500 2.500 0 1 1 5 0"/></svg><div><b>من الإصدار 1.0.1: الموقع التقريبي فقط.</b> لا يطلب مصحفي موقعك الدقيق.</div></div>
-  <p>إذا منحت إذن الموقع، يستخدم مصحفي موقعك التقريبي لحساب مواقيت الصلاة أو تحديد اتجاه القبلة. وابتداءً من الإصدار 1.0.1 لم يعد التطبيق يطلب موقعك الدقيق، وكان الإصدار 1.0 قد يستخدمه إذا سمحت بذلك. وتجري هذه الحسابات على جهازك. وقد يُحفظ موقع الصلاة على جهازك لإعادة حساب المواقيت. ولإظهار اسم مدينتك، أو للعثور على مدينة تكتبها، يستعين التطبيق بخدمة البحث عن العناوين في هاتفك، وهي في الغالب من Google، وقد تتلقى هذا الموقع أو اسم المدينة عبر الإنترنت وتتعامل معه وفق سياسة الخصوصية الخاصة بها. يمكنك سحب الإذن في أي وقت من إعدادات أندرويد.</p>
+<section id="ar-reading"><h2><span>2</span>نشاط القراءة والإعدادات</h2>
+<p>يحفظ مصحفي على جهازك موضع قراءتك والعلامات والملاحظات وتقدّم الختمة والأذكار وتفضيلاتك والمحتوى المنزّل. ويمكنك استخدام التطبيق دون إنشاء حساب، ولا يطلب منك اسمك ولا بريدك الإلكتروني ولا رقم هاتفك.</p>
+<p>وإذا كان النسخ الاحتياطي أو نقل البيانات في أندرويد مفعّلًا، فقد يُضمّن أندرويد بعض الإعدادات وبيانات القراءة في النسخة الاحتياطية أو النقل، ويمكنك إدارة ذلك من إعدادات جهازك أو مزوّد النسخ الاحتياطي.</p>
 </section>
-<section id="ar-mic">
-  <h2>٣. الميكروفون والميزات الصوتية</h2>
-  <p><b>التسميع:</b> عند بدء جلسة تسميع ومنح إذن الميكروفون، يستخدم مصحفي محرك TajweedFormer من Quran Lab لمعالجة تلاوتك على جهازك. وتستخدم الخدمة الإنترنت لتنزيل نموذج التعرّف والتحقق منه وتجديد صلاحية الوصول. وتتلقى Quran Lab إحصاءات استخدام وبيانات تشخيص تقنية، مثل عدد الجلسات ومدتها وحالات الإخفاق. وإذا توفّر خيار مشاركة التسجيل، فلا يُرسل صوت تلاوتك إلا عندما تختار مشاركته.</p>
-  <p><b>البحث الصوتي:</b> عند اختيار البحث الصوتي، يفتح مصحفي خدمة التعرّف على الكلام المتاحة في جهازك ويستخدم النص الناتج للبحث في القرآن. وقد تعالج تلك الخدمة صوتك على خوادمها وفق سياسة الخصوصية الخاصة بها، ويمكنك استخدام البحث الكتابي بدلًا من ذلك.</p>
+<section id="ar-location"><h2><span>3</span>الموقع ومواقيت الصلاة والقبلة</h2>
+<div class="callout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21c4.5-4.7 6.8-8.2 6.8-11.200a6.8 6.8 0 1 0-13.6 0C5.2 12.8 7.5 16.3 12 21z"/><circle cx="12" cy="9.8" r="2.4"/></svg><p><b>الموقع التقريبي فقط</b>ابتداءً من الإصدار 1.0.1 لا يطلب مصحفي إلا موقعك التقريبي، ولا يطلب موقعك الدقيق أبدًا.</p></div>
+<p>إذا منحت إذن الموقع، يستخدم التطبيق موقعك التقريبي لحساب مواقيت الصلاة واتجاه القبلة، وتجري هذه الحسابات على جهازك. وقد يُحفظ موقع الصلاة على جهازك لإعادة حساب المواقيت.</p>
+<p>ولإظهار اسم مدينتك، أو للعثور على مدينة تكتبها، يستعين التطبيق بخدمة البحث عن العناوين في هاتفك، وهي في الغالب من Google، وقد تتلقى هذا الموقع أو اسم المدينة عبر الإنترنت، وتتعامل معه وفق سياسة الخصوصية الخاصة بها.</p>
+<p>وتستخدم القبلة أيضًا بوصلة جهازك ومستشعرات الحركة فيه، ويجري ذلك على جهازك.</p>
+<p>والموقع اختياري، فيمكنك تحديد مدينتك يدويًا بدلًا منه، ويمكنك سحب الإذن في أي وقت من إعدادات أندرويد.</p>
+<p>وكان الإصدار السابق 1.0 قد يستخدم موقعك الدقيق إذا سمحت بذلك، وينتهي ذلك بالتحديث إلى الإصدار 1.0.1.</p>
 </section>
-<section id="ar-downloads">
-  <h2>٤. التنزيلات والمشاركة</h2>
-  <p>عند تشغيل أو تنزيل موارد القرآن، مثل التلاوات والتفاسير والخطوط وتسجيلات تنبيهات الصلاة، يتصل التطبيق بالخوادم التي توفّرها، وتتلقى هذه الخوادم معلومات الاتصال المعتادة مثل عنوان IP والملف المطلوب. وتُستخدم اتصالات HTTPS في النقل. وعند مشاركة آية أو صورة أو محتوى آخر، يمرّر أندرويد المحتوى المختار إلى التطبيق الذي تختاره، ويتعامل معه ذلك التطبيق وفق سياسته. ونحن لا نبيع معلوماتك الشخصية.</p>
+<section id="ar-mic"><h2><span>4</span>الميكروفون والميزات الصوتية</h2>
+<h3>التسميع</h3>
+<p>عند بدء جلسة تسميع ومنح إذن الميكروفون، يستخدم مصحفي محرك TajweedFormer من Quran Lab لمعالجة تلاوتك على جهازك. وتستخدم الخدمة الإنترنت لتنزيل نموذج التعرّف والتحقق منه وتجديد صلاحية الوصول. وتتلقى Quran Lab إحصاءات استخدام وبيانات تشخيص تقنية، مثل عدد الجلسات ومدتها وحالات الإخفاق. وإذا توفّر خيار مشاركة التسجيل، فلا يُرسل صوت تلاوتك إلا عندما تختار مشاركته. وتتعامل Quran Lab مع ما تتلقاه وفق سياسة الخصوصية الخاصة بها.</p>
+<h3>البحث الصوتي</h3>
+<p>عند اختيار البحث الصوتي، يفتح مصحفي خدمة التعرّف على الكلام المتاحة في جهازك ويستخدم النص الناتج للبحث في القرآن. وقد تعالج تلك الخدمة صوتك على خوادمها وفق سياسة الخصوصية الخاصة بها، ويمكنك استخدام البحث الكتابي بدلًا من ذلك.</p>
+<p>ويمكنك سحب إذن الميكروفون في أي وقت من إعدادات أندرويد.</p>
 </section>
-<section id="ar-retention">
-  <h2>٥. الاحتفاظ والحذف</h2>
-  <p>يحتفظ مصحفي ببيانات القراءة والإعدادات المحلية ما دامت محفوظة على جهازك. يمكنك حذف الملاحظات والعلامات والتنزيلات المدعومة من داخل التطبيق، كما يمكن حذف بيانات التطبيق من إعدادات التخزين في أندرويد. وقد تحتاج النسخ الاحتياطية والملفات المحفوظة خارج التطبيق إلى إدارتها من أندرويد أو مزوّد النسخ الاحتياطي. وتتعامل الخدمات الخارجية مع ما تتلقاه وفق سياسات الاحتفاظ الخاصة بها. للاستفسار أو طلب الحذف راسلنا على البريد أعلاه، أو راجع <a href="delete-data.html#ar">صفحة حذف البيانات</a>. وإذا راسلتنا، نستخدم بريدك والمعلومات التي ترسلها للرد على طلبك ومعالجته.</p>
+<section id="ar-downloads"><h2><span>5</span>التنزيلات والمشاركة</h2>
+<p>عند تشغيل موارد القرآن أو تنزيلها، مثل التلاوات والتفاسير والخطوط وتسجيلات تنبيهات الصلاة، يتصل التطبيق بالخوادم التي توفّرها، وتتلقى هذه الخوادم معلومات الاتصال المعتادة مثل عنوان IP والملف المطلوب.</p>
+<p>وعند مشاركة آية أو صورة أو محتوى آخر، يمرّر أندرويد المحتوى المختار إلى التطبيق الذي تختاره، ويتعامل معه ذلك التطبيق وفق سياسة الخصوصية الخاصة به.</p>
+<p>ونحن لا نبيع معلوماتك الشخصية.</p>
 </section>
-<section id="ar-changes">
-  <h2>٦. التعديلات</h2>
-  <p>سننشر أي تعديلات على هذه الصفحة ونحدّث تاريخ السريان.</p>
+<section id="ar-summary"><h2><span>6</span>الخلاصة</h2>
+<table><thead><tr><th>المعلومة</th><th>الغرض</th><th>أين تذهب</th></tr></thead><tbody>
+<tr><td>موضع القراءة والعلامات والملاحظات وتقدّم الختمة والأذكار والتفضيلات والتنزيلات</td><td data-h="الغرض">متابعة القراءة وحفظ إعداداتك</td><td data-h="أين تذهب">تُحفظ على جهازك، وقد يشملها النسخ الاحتياطي أو النقل في أندرويد إذا كان مفعّلًا.</td></tr>
+<tr><td>الموقع التقريبي (اختياري)</td><td data-h="الغرض">مواقيت الصلاة والقبلة واسم مدينتك</td><td data-h="أين تذهب">تجري الحسابات على جهازك، وقد يُحفظ عليه موقع الصلاة. وقد تتلقاه خدمة البحث عن العناوين في هاتفك لمعرفة اسم المدينة.</td></tr>
+<tr><td>البوصلة ومستشعرات الحركة</td><td data-h="الغرض">اتجاه القبلة</td><td data-h="أين تذهب">تُستخدم على جهازك</td></tr>
+<tr><td>صوت التلاوة (التسميع)</td><td data-h="الغرض">التدرّب على التلاوة</td><td data-h="أين تذهب">يعالجه محرك Quran Lab على جهازك، ولا يُرسل إلا إذا اخترت مشاركة تسجيل.</td></tr>
+<tr><td>إحصاءات استخدام التسميع وبيانات التشخيص</td><td data-h="الغرض">تشغيل خدمة التعرّف</td><td data-h="أين تذهب">Quran Lab</td></tr>
+<tr><td>صوت البحث</td><td data-h="الغرض">البحث في القرآن بالصوت</td><td data-h="أين تذهب">خدمة التعرّف على الكلام في جهازك</td></tr>
+<tr><td>عنوان IP والملف المطلوب</td><td data-h="الغرض">تشغيل الموارد وتنزيلها</td><td data-h="أين تذهب">الخوادم التي توفّر هذه الموارد</td></tr>
+<tr><td>المحتوى الذي تختار مشاركته</td><td data-h="الغرض">المشاركة</td><td data-h="أين تذهب">التطبيق الذي تختاره</td></tr>
+<tr><td>بريدك ورسالتك إذا راسلتنا</td><td data-h="الغرض">الرد على طلبك ومعالجته</td><td data-h="أين تذهب">المطوّر</td></tr>
+</tbody></table>
+</section>
+<section id="ar-security"><h2><span>7</span>الأمان</h2>
+<p>تُستخدم اتصالات HTTPS في نقل البيانات عبر الشبكة. وتُحفظ بيانات التطبيق على جهازك في مساحته الخاصة التي يحميها أندرويد.</p>
+</section>
+<section id="ar-retention"><h2><span>8</span>الاحتفاظ والحذف</h2>
+<p>يحتفظ مصحفي ببيانات القراءة والإعدادات المحلية ما دامت محفوظة على جهازك. ويمكنك حذف الملاحظات والعلامات والتنزيلات المدعومة من داخل التطبيق، كما يمكن حذف بيانات التطبيق من إعدادات التخزين في أندرويد. وقد تحتاج النسخ الاحتياطية والملفات المحفوظة خارج التطبيق إلى إدارتها من أندرويد أو مزوّد النسخ الاحتياطي.</p>
+<p>وتتعامل الخدمات الخارجية مع ما تتلقاه وفق سياسات الاحتفاظ الخاصة بها. للاستفسار عن معلومات أُرسلت عبر إحدى ميزات مصحفي أو لطلب حذفها، راسلنا على البريد أدناه. وتجد الخطوات مفصّلة في <a href="delete-data.html#ar">صفحة حذف البيانات</a>.</p>
+</section>
+<section id="ar-choices"><h2><span>9</span>خياراتك</h2>
+<ul>
+<li>السماح بالموقع والميكروفون أو رفضهما، وتغيير اختيارك لاحقًا من الإعدادات ← التطبيقات ← مصحفي ← الأذونات.</li>
+<li>تحديد مدينتك يدويًا بدلًا من مشاركة موقعك.</li>
+<li>استخدام البحث الكتابي بدلًا من البحث الصوتي.</li>
+<li>اختيار مشاركة تسجيل تلاوتك أو عدمها، إذا توفّر هذا الخيار.</li>
+<li>حذف الملاحظات والعلامات والتنزيلات من داخل التطبيق، أو مسح جميع بياناته.</li>
+<li>إدارة النسخ الاحتياطي ونقل البيانات من إعدادات جهازك.</li>
+</ul>
+</section>
+<section id="ar-children"><h2><span>10</span>الأطفال</h2>
+<p>لا يتطلب مصحفي حسابًا، ولا يطلب بيانات شخصية مثل الاسم أو البريد الإلكتروني أو رقم الهاتف. وإذا رأيت أن طفلًا أرسل إلينا معلومات شخصية عبر البريد، فراسلنا وسنحذفها.</p>
+</section>
+<section id="ar-changes"><h2><span>11</span>تعديل هذه السياسة</h2>
+<p>سننشر أي تعديلات على هذه الصفحة ونحدّث تاريخ السريان.</p>
+<p>22 ديسمبر 2026: صار التطبيق يستخدم الموقع التقريبي فقط، وأوضحنا كيف يُعرف اسم مدينتك.</p>
+</section>
+<section id="ar-contact"><h2><span>12</span>التواصل</h2>
+<p>المطوّر: Simed1<br>البريد الإلكتروني: <a href="mailto:sidimohamedebnou@gmail.com" dir="ltr">sidimohamedebnou@gmail.com</a></p>
+<p>وإذا راسلتنا، نستخدم بريدك والمعلومات التي ترسلها للرد على طلبك ومعالجته.</p>
 </section>
 </div></div>
 </div>
+
 </main>
 <footer><div class="wrap foot">
-  <div>© 2026 Mushafi · مصحفي · Simed1</div>
-  <div><a href="./"><span data-lang="en" lang="en">Home</span><span data-lang="ar" lang="ar">الرئيسية</span></a><a data-lang="en" href="delete-data.html#en">Data deletion</a><a data-lang="ar" href="delete-data.html#ar">حذف البيانات</a><a href="terms.html"><span data-lang="en" lang="en">Terms</span><span data-lang="ar" lang="ar">الشروط</span></a><a href="mailto:sidimohamedebnou@gmail.com"><span data-lang="en" lang="en">Contact</span><span data-lang="ar" lang="ar">تواصل معنا</span></a></div>
+  <span>© 2026 <span data-l="en" lang="en">Mushafi</span><span data-l="ar" lang="ar">مصحفي</span></span>
+  <nav>
+    <a href="privacy.html"><span data-l="en" lang="en">Privacy policy</span><span data-l="ar" lang="ar">سياسة الخصوصية</span></a>
+    <a href="delete-data.html"><span data-l="en" lang="en">Data deletion</span><span data-l="ar" lang="ar">حذف البيانات</span></a>
+    <a href="terms.html"><span data-l="en" lang="en">Terms of use</span><span data-l="ar" lang="ar">شروط الاستخدام</span></a>
+    <a href="mailto:sidimohamedebnou@gmail.com"><span data-l="en" lang="en">Contact us</span><span data-l="ar" lang="ar">راسلنا</span></a>
+  </nav>
 </div></footer>
-<script>
-(function(){var d=document.documentElement,b=document.querySelectorAll('[data-color]');
-function paint(){b.forEach(function(x){x.setAttribute('aria-pressed',x.dataset.color===d.dataset.theme)});document.querySelector('meta[name=theme-color]').content=getComputedStyle(d).getPropertyValue('--sheet').trim()}
-b.forEach(function(x){x.onclick=function(){d.dataset.theme=x.dataset.color;try{localStorage.mushafiTheme=x.dataset.color}catch(e){}paint()}});
-addEventListener('hashchange',function(){if(location.hash==='#main')return;showLang();var t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()});paint()})()
-</script>
 </body>
 </html>
