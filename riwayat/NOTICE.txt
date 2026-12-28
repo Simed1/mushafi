@@ -1,0 +1,11 @@
+Quran text and fonts downloaded by the Mushafi app: al-Duri, al-Susi and al-Bazzi.
+
+Text and fonts: King Fahd Glorious Qur'an Printing Complex, https://qurancomplex.gov.sa/quran-dev/
+  duri-2.0   quran-data-duri-2.0.zip    SHA-256 84E5569790F96B05896B8F44EBE8D82D98377A929AC0E87DD8AF4DBEC52CB0C1
+  susi-3.0   quran-data-susi-3.0.zip    SHA-256 DD0C0B773C6BAF8184C27043002AB8660609BDA47DBF9983168741BDA6806EF3
+  bazzi-3.0  quran-data-bazzi-3.0.zip   SHA-256 9CCB44B0FF30CCFB5B098C3718EA230453D1F11457808C3FF04395796FDAD301
+The files are unchanged. The Complex's licence, kept in each font, allows free use, copying and distribution, and forbids selling or modifying them.
+
+*-to-hafs.json (which verse numbers match those of Hafs): https://text.quran.ws/, unchanged.
+
+Do not edit or rename these files: the app checks the SHA-256 of each one and refuses a changed file.
