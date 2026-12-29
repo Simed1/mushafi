@@ -12,6 +12,9 @@ const t={
   "official": "Official website",
   "headline": "Read, recite and revisit what you’ve memorized.",
   "lead": "Follow your place word by word as you recite from memory. Listen to a familiar voice and return to the passages you want to practice.",
+  "launchTitle": "Mushafi is now available on iPhone",
+  "launchBody": "Read your daily portion, listen to your favorite reciter, and practice from memory with Tasmee on iPhone. Download Mushafi free from the App Store.",
+  "apple": "Download Mushafi on the App Store",
   "soon": "Coming soon on Google Play",
   "watch": "See the app",
   "pause": "Pause demo",
@@ -122,7 +125,7 @@ const t={
     ],
     [
       "Which phones are supported?",
-      "Mushafi is designed for Android 8.0 and later. Check device compatibility in Google Play when the app launches."
+      "Mushafi supports iPhones running iOS 16 or later and Android phones running Android 8.0 or later."
     ]
   ],
   "end": "Bring Mushafi into your daily routine",

@@ -25,7 +25,14 @@ function image(s,alt,hero=false){
 }
 const logo='<img src="assets/logo.png" width="54" height="54" alt="">';
 const link=m=>playURL+'&referrer='+encodeURIComponent('utm_source=website&utm_medium='+m);
-const store=m=>appIsLive?'<a class="badge" href="'+link(m)+'"><img width="192" height="74" src="assets/play-'+(ar?'ar':'en')+'.png" alt="'+t.play+'"></a>':'<button type="button" class="soon" disabled>'+t.soon+'</button>';
+const store=m=>appIsLive?`<div class="stores">
+ <a class="badge ios" href="${appStoreURL}"><img src="assets/app-store-${ar?'ar':'en'}.svg" alt="${t.apple}" width="150" height="50"></a>
+ <a class="badge android" href="${link(m)}"><img src="assets/play-${ar?'ar':'en'}.png" alt="${t.play}" width="192" height="74"></a>
+</div>`:'<button type="button" class="soon" disabled>'+t.soon+'</button>';
+const codes=`<div class="codes">
+ <figure><a href="${appStoreURL}"><img src="assets/iphone-qr.png" alt="${t.apple}" width="164" height="164"></a><figcaption>iPhone</figcaption></figure>
+ <figure><a href="${link('qr')}"><img src="assets/play.svg" alt="${t.play}" width="164" height="164"></a><figcaption>Android</figcaption></figure>
+</div>`;
 const palette=themes.map((k,i)=>'<button class="swatch '+k+'" title="'+t.colors[i]+'" aria-label="'+t.colors[i]+'" data-color="'+k+'"></button>').join('');
 const heading=(tag,h)=>'<div class="tag">'+icon('star')+tag+'</div><h2>'+h+'</h2>';
 const steps=arr=>'<ol>'+arr.slice(1).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
@@ -41,18 +48,19 @@ const faq=(a,how)=>a.map(([q,d,...rest],i)=>'<details><summary>'+(how?icon(['mic
 const words=ar?{
  title:'اقرأ وِردك<br><em>وسمّع من حفظك</em>',
  lead:'يتابع مصحفي تلاوتك كلمةً كلمة، ويُنبّهك إلى مواضع المراجعة. نزّل نموذج التسميع مرة واحدة، ثم سمّع دون إنترنت.',
- free:'مجاني بلا إعلانات', film:'شاهد الجولة', demo:'عرض الشاشات', qr:'رمز التحميل', time:'٣٠ ثانية'
+ free:'مجاني بلا إعلانات', film:'شاهد الجولة', demo:'عرض الشاشات', qr:'رموز التحميل', time:'٣٠ ثانية'
 }:{
  title:'Read the Quran.<br><em>Recite by heart.</em>',
  lead:'Mushafi follows your recitation word by word and shows you where to try again. Download the Tasmee model once to practice offline.',
- free:'Free and ad-free', film:'Watch the tour', demo:'App screens', qr:'Show QR code', time:'30 seconds'
+ free:'Free and ad-free', film:'Watch the tour', demo:'App screens', qr:'Show QR codes', time:'30 seconds'
 };
 const brand='<a class="brand" href="'+base+'#top">'+logo+'<span>'+(ar?'مصحفي':'Mushafi')+'</span></a>';
 document.body.innerHTML='<a class="skip" href="'+base+'#main">'+t.skip+'</a>'+
  `
 <header id="top"><div class="wrap bar">${brand}<nav>${ids.map((id,i)=>'<a href="'+base+'#'+id+'">'+t.nav[i]+'</a>').join('')}</nav>
-<div class="controls"><div class="palette">${palette}</div><a id="lang" lang="${ar?'en':'ar'}" href="${location.protocol==='file:'?(ar?'en/index.html':'index.html?lang=ar'):(ar?'en/':'./?lang=ar')}">${icon('globe')}${ar?'English':'العربية'}</a>${appIsLive?'<a class="install" href="'+link('navigation')+'" aria-label="'+t.play+'">'+icon('down')+t.download+'</a>':''}<button id="menu"  aria-expanded="false" aria-label="${t.menu}">${icon('menu')}</button></div></div></header>
+<div class="controls"><div class="palette">${palette}</div><a id="lang" lang="${ar?'en':'ar'}" href="${location.protocol==='file:'?(ar?'en/index.html':'index.html?lang=ar'):(ar?'en/':'./?lang=ar')}">${icon('globe')}${ar?'English':'العربية'}</a>${appIsLive?'<a class="install" href="'+base+'#download">'+icon('down')+t.download+'</a>':''}<button id="menu"  aria-expanded="false" aria-label="${t.menu}">${icon('menu')}</button></div></div></header>
 <main id="main">
+<div class="launch"><a href="${base}#iphone">${icon('star')}${t.launchTitle} ${icon('down')}</a></div>
 <div class="wall">
 <div class="vista" aria-hidden="true"></div>
 <section class="hero wrap">
@@ -92,7 +100,10 @@ ${tools(0)}${tools(6)}
 <section class="wrap" id="guide"><div>${heading(t.nav[4],t.guide)}${faq(t.how,true)}</div></section>
 <section class="wrap group"><div><h2>${t.teacher}</h2><p>${t.group}</p></div><a class="cta" href="${msg}">${icon('share')}${t.share}</a></section>
 <section class="wrap split questions" id="faq"><div><h2>${t.why}</h2>${steps(['',...t.reasons])}</div><div><h2>${t.nav[5]}</h2>${faq(t.faq,false)}</div></section>
-<section id="download" class="band center">${logo}<h2>${t.end}</h2>${store('footer')}${appIsLive?'<figure><img src="assets/play.svg" width="160" height="160" alt="'+t.scan+'"><figcaption>'+t.scan+'</figcaption></figure>':''}</section>
+<section id="download" class="band center">
+ <article id="iphone">${logo}<h2>${t.launchTitle}</h2><p>${t.launchBody}</p></article>
+ ${store('footer')}${appIsLive?codes:''}
+</section>
 </main>
 <footer class="wrap" id="support">${brand}<small>${t.official}</small><a href="privacy.html#${l}">${t.privacy}</a><a href="delete-data.html#${l}">${t.delete}</a><a href="terms.html">${t.terms}</a><a href="mailto:sidimohamedebnou@gmail.com">${t.contact}</a></footer>
 <div class="sticky" hidden>${store('sticky')}</div>`;
@@ -138,7 +149,7 @@ if($('#scan')){
  const code=document.createElement('dialog');
  code.className='code';
  code.setAttribute('aria-label',t.scan);
- code.innerHTML='<button aria-label="'+t.close+'">×</button><img width="270" height="270" src="assets/play.svg" alt="'+t.scan+'"><strong>'+t.scan+'</strong>'+store('qr');
+ code.innerHTML=`<button aria-label="${t.close}">×</button><strong>${t.scan}</strong>${codes}${store('qr')}`;
  document.body.append(code);
  $('#scan').onclick=()=>code.showModal();
  code.onclick=e=>{if(e.target===code||e.target.closest('button'))code.close()};
@@ -259,8 +270,4 @@ document.addEventListener('click',e=>{
  lightbox.showModal();
 });
 lightbox.onclick=()=>lightbox.close();
-}
-if (window.appIsLive) {
-  const schema = document.querySelector('script[type="application/ld+json"]');
-  schema.textContent = JSON.stringify({...JSON.parse(schema.textContent), downloadUrl:window.playURL});
 }

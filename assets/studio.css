@@ -165,3 +165,31 @@ body:has(dialog[open]) .sticky{display:none}
 }
 
 .poster .shot:has(img[src*="samsung/controls"]){width:min(100%,288px)}
+
+/* App Store launch */
+.launch{background:#103c31;color:#fff3ce;text-align:center}
+.launch a{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 12px;font-size:15px;font-weight:550}
+.launch a:hover{color:white;text-decoration:underline}
+.launch svg{width:17px;height:17px;color:#f4ce84}
+#iphone{scroll-margin-top:110px}
+#iphone img{margin:auto;border-radius:50%}
+#iphone p{color:#fff7e6;max-width:52ch;margin:0 auto 20px;text-wrap:balance}
+.stores{--h:min(50px,12vw);display:flex;align-items:center;justify-content:center;gap:calc(var(--h)*.13);order:2}
+.actions .stores{order:0}
+.stores .badge,#download .stores .badge,.pitch .stores .badge{margin:0;line-height:0}
+.stores .badge.ios img{height:var(--h);width:auto}
+.stores .badge.android img{height:calc(var(--h)*1.488);width:auto}
+.intro .actions{margin-inline:0;gap:12px}
+.pitch .stores{width:fit-content;max-width:100%}
+.codes{display:flex;justify-content:center;gap:26px;align-items:center}
+.codes figure{font-weight:550}
+.codes figure img{background:white;padding:8px;border-radius:10px}
+.code .stores{margin-top:16px}
+@media(max-width:1060px){.actions .stores,.pitch .stores{--h:min(44px,12vw)}}
+@media(max-width:760px){
+ .codes{display:none}
+ .launch a{font-size:14px}
+ .sticky .stores{--h:min(44px,12vw)}
+ .intro .actions{flex-direction:column;gap:6px}
+ .pitch .stores{margin:auto}
+}
