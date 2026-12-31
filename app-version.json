@@ -1,4 +1,13 @@
 {
-  "android": { "versionCode": 67, "version": "1.0.3", "notes": {} },
-  "ios": { "version": "1.0", "notes": {} }
+  "android": {
+    "version": "1.0.4",
+    "notes": {
+      "ar": "الإصدار 1.0.4\n• إدخال تحسينات على التطبيق.\n• إضافة تلاوة الحصري بقصر المنفصل."
+    },
+    "versionCode": 68
+  },
+  "ios": {
+    "version": "1.0",
+    "notes": {}
+  }
 }
