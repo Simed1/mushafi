@@ -103,6 +103,14 @@ ${tools(0)}${tools(6)}
 <section id="download" class="band center">
  <article id="iphone">${logo}<h2>${t.launchTitle}</h2><p>${t.launchBody}</p></article>
  ${store('footer')}${appIsLive?codes:''}
+ ${ar?`<article id="android-update">
+  <h2>ما الجديد في مصحفي لأندرويد؟</h2>
+  <strong>الإصدار 1.0.4</strong>
+  <ul style="width:fit-content;max-width:100%;margin:12px auto 0;text-align:start;padding-inline-start:1.4em">
+   <li>إدخال تحسينات على التطبيق.</li>
+   <li>إضافة تلاوة الحصري بقصر المنفصل.</li>
+  </ul>
+ </article>`:''}
 </section>
 </main>
 <footer class="wrap" id="support">${brand}<small>${t.official}</small><a href="privacy.html#${l}">${t.privacy}</a><a href="delete-data.html#${l}">${t.delete}</a><a href="terms.html">${t.terms}</a><a href="mailto:sidimohamedebnou@gmail.com">${t.contact}</a></footer>
