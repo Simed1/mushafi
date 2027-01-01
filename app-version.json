@@ -1,11 +1,17 @@
 {
   "android": {
+    "versionCode": 68,
     "version": "1.0.4",
-    "notes": {},
-    "versionCode": 68
+    "notes": {
+      "ar": "اختر مدينتك يدويًا لمواقيت الصلاة",
+      "en": "Choose your city manually for prayer times"
+    }
   },
   "ios": {
-    "version": "1.0",
-    "notes": {}
+    "version": "1.0.2",
+    "notes": {
+      "ar": "اختر مدينتك يدويًا لمواقيت الصلاة",
+      "en": "Choose your city manually for prayer times"
+    }
   }
 }
